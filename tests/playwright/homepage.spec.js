@@ -218,6 +218,8 @@ test.describe('Homepage', () => {
     expect(
       fontRequests.some((url) => url.includes('atkinson-hyperlegible'))
     ).toBe(true);
-    expect(fontRequests.some((url) => url.includes('overpass'))).toBe(true);
+    expect(fontRequests.some((url) => url.includes('space-grotesk'))).toBe(
+      true
+    );
   });
 });

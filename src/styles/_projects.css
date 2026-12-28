@@ -3,9 +3,9 @@
 }
 
 .homepage__headline {
-  font-family: 'Overpass Variable';
+  font-family: 'Space Grotesk Variable', sans-serif;
   font-size: var(--step-5);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.2;
   overflow-wrap: anywhere;
