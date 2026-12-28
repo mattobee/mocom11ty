@@ -2,8 +2,8 @@
 title: Virgin Media O2
 type: native
 typedesc: Native mobile app
-client: NearForm / Virgin Media O2
-description: I contributed to the design of a unified app for the newly merged Virgin Media and O2 businesses, streamlining and combining a range of previously separate consumer-facing applications.
+client: Nearform / Virgin Media O2
+description: I helped design a single app for Virgin Media O2 after the two companies merged. Customers had been using separate apps for different services. The aim was to bring those services together so customers wouldn't have to switch between apps.
 date: 2023-06-01
 casestudy: false
 ---

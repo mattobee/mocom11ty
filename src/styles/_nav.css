@@ -12,6 +12,10 @@
     border-radius: var(--border-radius-full);
     padding: var(--space-2xs) var(--space-s);
     transition: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.2s ease-out;
+    }
   }
   a:hover,
   a:active,

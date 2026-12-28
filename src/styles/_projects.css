@@ -1,48 +1,212 @@
+.homepage__intro > p {
+  max-inline-size: 29em;
+}
+
+.homepage__headline {
+  font-family: 'Space Grotesk Variable', sans-serif;
+  font-size: var(--step-5);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.homepage-projects {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+
+  li {
+    display: grid;
+    min-inline-size: 0;
+  }
+
+  .homepage-projects__eventua11y {
+    --project-brand: #650fca;
+  }
+
+  .homepage-projects__slow-down-design {
+    --project-brand: #fc0;
+    --project-ink: var(--color-grey-700);
+  }
+
+  .homepage-projects__ablebase {
+    --project-brand: #2a55e2;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    border-radius: var(--border-radius-l);
+    background-color: var(--project-brand);
+    background-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 14%));
+    box-shadow: none;
+    color: var(--project-ink, var(--color-white));
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.2s ease-out;
+    }
+  }
+
+  .homepage-projects__description {
+    display: grid;
+    place-items: center;
+    padding: var(--space-l) var(--space-s);
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    background-color: rgb(0 0 0 / 5%);
+    font-size: var(--step--1);
+    text-wrap: balance;
+  }
+
+  a:hover {
+    background-color: color-mix(in srgb, var(--project-brand) 88%, black);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 0.2em;
+  }
+
+  img {
+    place-self: center;
+    inline-size: calc(100% - 2 * var(--space-xs));
+    max-inline-size: 11rem;
+    block-size: 4rem;
+    margin-block: var(--space-xl);
+    object-fit: contain;
+    color-scheme: light dark;
+
+    @media (forced-colors: none) {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  .homepage-projects__slow-down-logo {
+    block-size: 6.25rem;
+    margin-block: calc(var(--space-xl) - 0.5rem);
+
+    @media (forced-colors: none) {
+      filter: brightness(0);
+    }
+  }
+}
+
+.homepage-clients {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, clamp(7rem, 14vi, 10rem)), 1fr)
+  );
+  gap: var(--space-m);
+  margin: 0;
+
+  img {
+    inline-size: 100%;
+    max-inline-size: 8rem;
+    block-size: 4rem;
+    margin-inline: auto;
+    object-fit: contain;
+    color-scheme: light dark;
+    font-size: var(--step--1);
+    text-align: center;
+  }
+}
+
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .homepage-clients img,
+  .project__mark {
+    filter: url(#project-logo-ink);
+  }
+}
+
 .project {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
 }
 
-.project > * {
-  --flow-space: var(--space-3xs);
-}
-
 .projects {
+  display: grid;
+  gap: var(--space-s);
   margin: 0;
-}
 
-.projects > * {
-  --flow-space: var(--space-l);
-}
+  > .project {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-m-l);
+    border-radius: var(--border-radius-l);
+    background-color: var(--color-lowlight-bg);
+    overflow-wrap: anywhere;
+  }
 
-.project--casestudy {
-  background-color: #fff;
-  box-shadow: 0 0 1rem 0 (rgba(0, 0, 0, 0.1));
-  margin-right: -2rem;
-  margin-bottom: 5rem;
-  margin-left: -2rem;
-  padding: 2rem;
-  padding-bottom: 3rem;
-  position: relative;
-}
+  .project__name {
+    margin: 0;
+    font-size: var(--step-2);
+    text-transform: none;
+    text-wrap: balance;
+  }
 
-.project__casestudy {
-  background-color: rgba(42, 42, 42, 1);
-  border-radius: 1000px;
-  border: none;
-  box-shadow: none;
-  color: #fff;
-  display: inline-block;
-  padding: 0.2em 1em;
-  position: absolute;
-  right: 2rem;
-  bottom: -1.5rem;
-  &:hover,
-  &:active,
-  &:focus {
-    background-color: cyan;
-    box-shadow: none;
-    color: rgba(42, 42, 42, 1);
+  .project__label {
+    display: block;
+    font-weight: 700;
+  }
+
+  .project__description {
+    max-inline-size: 60ch;
+    text-wrap: pretty;
+  }
+
+  .project__meta {
+    margin-block-start: auto;
+    padding-block-start: var(--space-xs);
+    font-size: var(--step--1);
+  }
+
+  .project__mark {
+    inline-size: min(100%, 16rem);
+    block-size: auto;
+    max-block-size: 5rem;
+    margin-block-end: var(--space-m);
+    object-fit: contain;
+    object-position: left top;
+    color-scheme: light dark;
+  }
+
+  .project__mark[src$='/osborne-and-little.svg'] {
+    max-inline-size: 8rem;
+  }
+
+  @media (min-width: 52rem) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    .project__mark {
+      block-size: 5rem;
+      margin-block-end: var(--space-xl);
+    }
+
+    > .project {
+      grid-column: span 4;
+    }
+
+    > .project.project--wide {
+      grid-column: span 6;
+    }
+
+    > .project.project--half {
+      grid-column: span 5;
+    }
+
+    > .project.project--full,
+    > .project:only-child {
+      grid-column: 1 / -1;
+    }
   }
 }

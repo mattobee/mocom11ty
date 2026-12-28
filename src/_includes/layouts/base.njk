@@ -22,14 +22,13 @@
     <link rel="stylesheet" href="/fonts/atkinson-hyperlegible/latin-400-italic.css">
     <link rel="stylesheet" href="/fonts/atkinson-hyperlegible/latin-700.css">
     <link rel="stylesheet" href="/fonts/atkinson-hyperlegible/latin-700-italic.css">
-    <link rel="stylesheet" href="/fonts/overpass/wght.css">
-    <link rel="stylesheet" href="/fonts/overpass/wght-italic.css">
+    <link rel="stylesheet" href="/fonts/space-grotesk/wght.css">
     <link rel="stylesheet" href="/styles/style.css">
     <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.14.0/cdn/shoelace-autoloader.js"></script>
   </head>
   <body id="top" itemscope itemtype="http://schema.org/Person">
     {% include "../header.njk" %}
-    <main id="main">
+    <main id="main" tabindex="-1">
       {{ content | safe }}
     </main>
     <footer>
@@ -52,6 +51,7 @@
         </nav>
         <!-- End a11y-webring-club -->
         <p class="m-0"><small class="muted">&copy; {% year %} <span itemprop="name">Matt Obee</span></small></p>
+        <p class="m-0"><small class="muted">Matt Obee Consulting Ltd is a company registered in England and Wales, no. 16862229.</small></p>
         <p class="m-0"><small class="muted">This page conforms to <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.2 at Level <abbr title="Double-A">AA</abbr>.</small></p>
         <p class="m-0"><small class="muted">Built with <a href="https://www.11ty.dev/">Eleventy</a> and hosted by <a href="https://www.netlify.com/">Netlify</a>. More details in the <a href="/colophon">colophon</a>.</small></p>
       </div>

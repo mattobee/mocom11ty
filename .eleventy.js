@@ -18,11 +18,10 @@ export default function (eleventyConfig) {
       'fonts/atkinson-hyperlegible/latin-700-italic.css',
     'node_modules/@fontsource/atkinson-hyperlegible/files':
       'fonts/atkinson-hyperlegible/files',
-    'node_modules/@fontsource-variable/overpass/wght.css':
-      'fonts/overpass/wght.css',
-    'node_modules/@fontsource-variable/overpass/wght-italic.css':
-      'fonts/overpass/wght-italic.css',
-    'node_modules/@fontsource-variable/overpass/files': 'fonts/overpass/files',
+    'node_modules/@fontsource-variable/space-grotesk/wght.css':
+      'fonts/space-grotesk/wght.css',
+    'node_modules/@fontsource-variable/space-grotesk/files':
+      'fonts/space-grotesk/files',
   });
 
   // Add plugins
@@ -35,6 +34,11 @@ export default function (eleventyConfig) {
 
   // Add filters
   markdownFilter(eleventyConfig);
+  eleventyConfig.addFilter('prioritiseProjects', (projects, slugs) => {
+    const ranks = new Map(slugs.map((slug, index) => [slug, index]));
+    const rank = ({ fileSlug }) => ranks.get(fileSlug) ?? slugs.length;
+    return [...projects].sort((a, b) => rank(a) - rank(b));
+  });
 
   // Add shortcodes
   randomPhrase(eleventyConfig);

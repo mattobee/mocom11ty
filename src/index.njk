@@ -2,11 +2,61 @@
 layout: layouts/base.njk
 ---
 
-<div class="container flow flow-xs">
-    <div class="hero">
-        <h1 class="sr-only">Matt Obee</h1>
-        <p class="hero__headline">I’m a design technologist specialising in accessibility.</p>
-        <p>From small charities to global enterprises, retailers to government agencies, I’ve worked on projects across a broad spectrum of industries for a wide range of clients.</p>
-        <p class="mb-0 text-lg"><strong>I make software work better for people, like you.</strong></p>
+<h1 class="sr-only">Matt Obee</h1>
+<div class="homepage container flow flow-xl">
+    <div class="homepage__intro flow flow-s">
+        <p class="homepage__headline">I’m a design technologist specialising in accessibility.</p>
+        <p class="text-lg">I make software work better for the people who use it. Over the past 20 years, I’ve worked with small charities, retailers, government agencies and global companies on projects ranging from online shops to public health apps.</p>
     </div>
+    <ul class="homepage-projects" role="list">
+        <li class="homepage-projects__eventua11y">
+            <a href="https://eventua11y.com/" aria-labelledby="eventua11y-logo" aria-describedby="eventua11y-description">
+                <img id="eventua11y-logo" src="/images/projects/eventua11y.svg" alt="Eventua11y" width="261" height="85">
+                <span id="eventua11y-description" class="homepage-projects__description">A calendar of accessibility and inclusive design events</span>
+            </a>
+        </li>
+        <li class="homepage-projects__slow-down-design">
+            <a href="https://slowdown.design/" aria-labelledby="slow-down-design-logo" aria-describedby="slow-down-design-description">
+                <img id="slow-down-design-logo" class="homepage-projects__slow-down-logo" src="/images/projects/slow-down-design.svg" alt="Slow Down Design" width="452" height="334">
+                <span id="slow-down-design-description" class="homepage-projects__description">An agent plugin that shows how AI makes design decisions</span>
+            </a>
+        </li>
+        <li class="homepage-projects__ablebase">
+            <a href="https://ablebase.org/" aria-labelledby="ablebase-logo" aria-describedby="ablebase-description">
+                <img id="ablebase-logo" src="/images/projects/ablebase.svg" alt="Ablebase" width="961" height="164">
+                <span id="ablebase-description" class="homepage-projects__description">A platform for managing accessibility across teams</span>
+            </a>
+        </li>
+    </ul>
+    <section class="homepage-client-strip">
+        <h2 class="sr-only">Past clients</h2>
+        {% set marks = [
+            ["clients/mastercard.svg", "Mastercard", 999, 776],
+            ["clients/harrods.svg", "Harrods", 248, 108],
+            ["clients/holiday-extras.svg", "Holiday Extras", 230, 150],
+            ["clients/github.svg", "GitHub", 416, 95],
+            ["clients/mckinsey.svg", "McKinsey & Company", 39, 12],
+            ["clients/winsor-newton.svg", "Winsor & Newton", 246, 228],
+            ["projects/graze.svg", "Graze", 2446, 755],
+            ["projects/toysrus.svg", "Toys R Us", 2158, 556],
+            ["projects/hornby.svg", "Hornby", 252, 66],
+            ["projects/wpo.svg", "Sony World Photography Awards", 519, 232],
+            ["projects/rcslt.svg", "Royal College of Speech and Language Therapists", 300, 52],
+            ["projects/workhappy.svg", "Work-Happy", 1055, 543],
+            ["projects/virgin-media-o2.svg", "Virgin Media O2", 320, 151],
+            ["projects/kidneyintelx.svg", "KidneyIntelX", 212, 102],
+            ["projects/pennsylvania.svg", "Commonwealth of Pennsylvania", 167, 41],
+            ["projects/new-york-state.svg", "New York State", 91, 55],
+            ["projects/sofology.svg", "Sofology", 444, 128],
+            ["projects/mhra.svg", "Medicines and Healthcare products Regulatory Agency", 625, 160],
+            ["projects/cprd.svg", "Clinical Practice Research Datalink", 676, 208],
+            ["projects/osborne-and-little.svg", "Osborne & Little", 53, 17]
+        ] %}
+        <ul class="homepage-clients" role="list">
+            {% for mark in marks %}
+            <li><img src="/images/{{ mark[0] }}" alt="{{ mark[1] | escape }}" width="{{ mark[2] }}" height="{{ mark[3] }}" loading="lazy"></li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% include "logo-ink.njk" %}
 </div>
