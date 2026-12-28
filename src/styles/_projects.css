@@ -161,7 +161,6 @@
 
   .project__description {
     max-inline-size: 60ch;
-    margin-block: var(--space-3xs) 0;
     text-wrap: pretty;
   }
 

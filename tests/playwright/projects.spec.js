@@ -14,6 +14,10 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   const titles = projects.getByRole('heading', { level: 2 });
   const desktopOrder = await titles.allTextContents();
   expect(desktopOrder[0]).toBe('Ordering kidney tests and viewing the results');
+  await expect(cards.first().locator('.project__intro')).toHaveCSS(
+    'row-gap',
+    '15px'
+  );
   expect(desktopOrder[3]).toBe(
     'Osborne & Little’s fabric and wallpaper collections'
   );
@@ -41,7 +45,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
   const footer = virginMedia.locator(
-    '.project__description + .project__meta:last-child'
+    '.project__intro + .project__meta:last-child'
   );
   await expect(footer).toHaveText(
     /Virgin Media O2\s+for Nearform \/ Virgin Media O2\s+Native mobile app/
@@ -98,9 +102,11 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     await expect
       .poll(() => mark.evaluate((img) => img.naturalWidth))
       .toBeGreaterThan(0);
-    expect(await mark.evaluate((img) => img.nextElementSibling?.tagName)).toBe(
-      'H2'
-    );
+    expect(
+      await mark.evaluate(
+        (img) => img.nextElementSibling?.firstElementChild?.tagName
+      )
+    ).toBe('H2');
   }
 
   await page.setViewportSize({ width: 320, height: 800 });

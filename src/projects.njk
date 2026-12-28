@@ -58,8 +58,10 @@ compactHeader: true
             {% if mark %}
                 <img class="project__mark" src="/images/{{ mark[0] }}" width="{{ mark[1] }}" height="{{ mark[2] }}" alt="" loading="lazy">
             {% endif %}
-            <h2 class="project__name">{{ headline }}</h2>
-            <p class="project__description">{{ project.data.description }}</p>
+            <div class="project__intro flow flow-xs">
+                <h2 class="project__name">{{ headline }}</h2>
+                <p class="project__description">{{ project.data.description }}</p>
+            </div>
             <div class="project__meta">
                 {% if headline !== project.data.title %}
                 <span class="project__label">{{ project.data.title }}</span>
