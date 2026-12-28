@@ -15,7 +15,7 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/cli": "^8.12.0",
+    "@sanity/cli": "^8.43.1",
     "@sanity/vision": "^6.15.0",
     "easymde": "^2.21.0",
     "esbuild": "^0.28.2",
