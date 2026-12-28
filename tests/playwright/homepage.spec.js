@@ -17,10 +17,8 @@ test.describe('Homepage', () => {
     page,
   }) => {
     await page.goto('/');
-    const projects = page.locator('main .hero + section');
-    await expect(projects.getByRole('heading', { level: 2 })).toHaveText(
-      'Projects'
-    );
+    const projects = page.locator('main .hero + ul');
+    await expect(projects).toHaveRole('list');
 
     const cards = projects.getByRole('listitem');
     await expect(cards).toHaveCount(3);
@@ -63,7 +61,7 @@ test.describe('Homepage', () => {
     );
     await page.goto('/');
 
-    const projects = page.locator('main .hero + section');
+    const projects = page.locator('main .hero + ul');
     const eventua11y = projects.getByRole('link', {
       name: 'Eventua11y',
       exact: true,

@@ -1,8 +1,13 @@
 .flow-xs > .homepage-projects {
   --flow-space: var(--space-l);
+
+  @media (min-width: 768px) {
+    /* Clear the hero decoration that extends below the hero. */
+    --flow-space: var(--space-2xl);
+  }
 }
 
-.homepage-projects__list {
+.homepage-projects {
   display: grid;
   gap: var(--space-s);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -40,13 +45,13 @@
 
   img {
     inline-size: 100%;
-    max-inline-size: 13rem;
-    block-size: 5.5rem;
-    padding: var(--space-xs);
-    border-radius: var(--border-radius);
-    background-color: var(--color-grey-50);
+    max-inline-size: 11rem;
+    block-size: 4rem;
     object-fit: contain;
-    forced-color-adjust: none;
+
+    @media (prefers-color-scheme: dark) {
+      filter: invert(1);
+    }
   }
 }
 
