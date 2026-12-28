@@ -1,0 +1,3 @@
+{
+  "entry": [".eleventy.js", "src/scripts/index.js", "src/styles/style.css"]
+}
