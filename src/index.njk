@@ -28,8 +28,8 @@ layout: layouts/base.njk
             </a>
         </li>
     </ul>
-    <section class="homepage-client-strip flow flow-s">
-        <h2 class="text-xl">Selected work</h2>
+    <section class="homepage-client-strip">
+        <h2 class="sr-only">Past clients</h2>
         {% set marks = [
             ["clients/mastercard.svg", "Mastercard", 999, 776],
             ["clients/harrods.svg", "Harrods", 248, 108],
@@ -54,10 +54,7 @@ layout: layouts/base.njk
         ] %}
         <ul class="homepage-clients" role="list">
             {% for mark in marks %}
-            <li>
-                <img src="/images/{{ mark[0] }}" alt="" width="{{ mark[2] }}" height="{{ mark[3] }}" loading="lazy">
-                <span>{{ mark[1] | escape }}</span>
-            </li>
+            <li><img src="/images/{{ mark[0] }}" alt="{{ mark[1] | escape }}" width="{{ mark[2] }}" height="{{ mark[3] }}" loading="lazy"></li>
             {% endfor %}
         </ul>
     </section>
