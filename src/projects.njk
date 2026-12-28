@@ -68,7 +68,7 @@ compactHeader: true
             <a class="project__casestudy" href="/" aria-label="{{ project.data.title }}">Read the case study {% icon "arrow-right" %}</a>
         </li>
         {% else %}
-        <li class="project flow{{ sizeClass }}">
+        <li class="project{{ sizeClass }}">
             {% set mark = projectMarks[project.fileSlug] %}
             {% if mark %}
                 <img class="project__mark" src="/images/{{ mark[0] }}" width="{{ mark[1] }}" height="{{ mark[2] }}" alt="" loading="lazy">

@@ -58,7 +58,7 @@ h3 {
   letter-spacing: normal;
 }
 
-p:not(:last-child) {
+p:where(:not(:last-child)) {
   margin-bottom: 1.5em;
 }
 
