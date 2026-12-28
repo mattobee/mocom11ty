@@ -28,29 +28,37 @@ layout: layouts/base.njk
             </a>
         </li>
     </ul>
-    <section class="homepage-client-strip">
-        <h2 class="sr-only">Past clients</h2>
+    <section class="homepage-client-strip flow flow-s">
+        <h2 class="text-xl">Selected work</h2>
+        {% set marks = [
+            ["clients/mastercard.svg", "Mastercard", 999, 776],
+            ["clients/harrods.svg", "Harrods", 248, 108],
+            ["clients/holiday-extras.svg", "Holiday Extras", 230, 150],
+            ["clients/github.svg", "GitHub", 416, 95],
+            ["clients/mckinsey.svg", "McKinsey & Company", 39, 12],
+            ["clients/winsor-newton.svg", "Winsor & Newton", 246, 228],
+            ["projects/graze.svg", "Graze", 1088, 622],
+            ["projects/toysrus.svg", "Toys R Us", 2158, 556],
+            ["projects/hornby.svg", "Hornby", 252, 66],
+            ["projects/wpo.svg", "Sony World Photography Awards", 519, 232],
+            ["projects/rcslt.svg", "Royal College of Speech and Language Therapists", 300, 52],
+            ["projects/workhappy.svg", "Work-Happy", 1055, 543],
+            ["projects/virgin-media-o2.svg", "Virgin Media O2", 320, 151],
+            ["projects/kidneyintelx.svg", "KidneyIntelX", 212, 102],
+            ["projects/pennsylvania.svg", "Commonwealth of Pennsylvania", 167, 41],
+            ["projects/new-york-state.svg", "New York State", 91, 55],
+            ["projects/sofology.svg", "Sofology", 444, 128],
+            ["projects/mhra.svg", "Medicines and Healthcare products Regulatory Agency", 625, 160],
+            ["projects/cprd.svg", "Clinical Practice Research Datalink", 676, 208],
+            ["projects/osborne-and-little.svg", "Osborne & Little", 53, 17]
+        ] %}
         <ul class="homepage-clients" role="list">
-            <li><img src="/images/clients/mastercard.svg" alt="Mastercard" width="999" height="776" loading="lazy"></li>
-            <li><img src="/images/clients/harrods.svg" alt="Harrods" width="248" height="108" loading="lazy"></li>
-            <li><img src="/images/clients/holiday-extras.svg" alt="Holiday Extras" width="230" height="150" loading="lazy"></li>
-            <li><img src="/images/clients/github.svg" alt="GitHub" width="416" height="95" loading="lazy"></li>
-            <li><img src="/images/clients/mckinsey.svg" alt="McKinsey &amp; Company" width="39" height="12" loading="lazy"></li>
-            <li><img src="/images/clients/winsor-newton.svg" alt="Winsor &amp; Newton" width="246" height="228" loading="lazy"></li>
-            <li><img src="/images/projects/graze.svg" alt="Graze" width="1088" height="622" loading="lazy"></li>
-            <li><img src="/images/projects/toysrus.svg" alt="Toys R Us" width="2158" height="556" loading="lazy"></li>
-            <li><img src="/images/projects/hornby.svg" alt="Hornby" width="252" height="66" loading="lazy"></li>
-            <li><img src="/images/projects/wpo.svg" alt="Sony World Photography Awards" width="519" height="232" loading="lazy"></li>
-            <li><img src="/images/projects/rcslt.svg" alt="Royal College of Speech and Language Therapists" width="300" height="52" loading="lazy"></li>
-            <li><img src="/images/projects/workhappy.svg" alt="Work-Happy" width="1055" height="543" loading="lazy"></li>
-            <li><img src="/images/projects/virgin-media-o2.svg" alt="Virgin Media O2" width="320" height="151" loading="lazy"></li>
-            <li><img src="/images/projects/kidneyintelx.svg" alt="KidneyIntelX" width="212" height="102" loading="lazy"></li>
-            <li><img src="/images/projects/pennsylvania.svg" alt="Commonwealth of Pennsylvania" width="167" height="41" loading="lazy"></li>
-            <li><img src="/images/projects/new-york-state.svg" alt="New York State" width="91" height="55" loading="lazy"></li>
-            <li><img src="/images/projects/sofology.svg" alt="Sofology" width="444" height="128" loading="lazy"></li>
-            <li><img src="/images/projects/mhra.svg" alt="Medicines and Healthcare products Regulatory Agency" width="625" height="160" loading="lazy"></li>
-            <li><img src="/images/projects/cprd.svg" alt="Clinical Practice Research Datalink" width="676" height="208" loading="lazy"></li>
-            <li><img src="/images/projects/osborne-and-little.svg" alt="Osborne &amp; Little" width="53" height="17" loading="lazy"></li>
+            {% for mark in marks %}
+            <li>
+                <img src="/images/{{ mark[0] }}" alt="" width="{{ mark[2] }}" height="{{ mark[3] }}" loading="lazy">
+                <span>{{ mark[1] | escape }}</span>
+            </li>
+            {% endfor %}
         </ul>
     </section>
     {% include "logo-ink.njk" %}

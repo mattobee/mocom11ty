@@ -69,7 +69,7 @@ test.describe('Homepage', () => {
     ).toBe(320);
   });
 
-  test('keeps project links visible and keyboard operable without images', async ({
+  test('keeps project links and selected work names usable without images', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 800 });
@@ -104,6 +104,22 @@ test.describe('Homepage', () => {
         .poll(() => link.getByRole('img').evaluate((img) => img.naturalWidth))
         .toBe(0);
     }
+
+    const work = page.locator('.homepage-client-strip');
+    const labels = work.locator('li > span');
+    await expect(labels).toHaveCount(20);
+    for (const label of await labels.all()) {
+      await expect(label).toBeVisible();
+      expect(
+        await label.evaluate((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const text = range.getBoundingClientRect();
+          const item = element.closest('li').getBoundingClientRect();
+          return text.left >= item.left && text.right <= item.right;
+        })
+      ).toBe(true);
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBe(320);
@@ -120,7 +136,7 @@ test.describe('Homepage', () => {
     await expect(page).toHaveURL('https://ablebase.org/');
   });
 
-  test('shows a static, unlinked grid of client logos', async ({ page }) => {
+  test('shows a static, unlinked grid of selected work', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/');
@@ -128,8 +144,8 @@ test.describe('Homepage', () => {
     const strip = page.locator('.homepage-projects + .homepage-client-strip');
     const clients = strip.getByRole('list');
     await expect(
-      strip.getByRole('heading', { name: 'Past clients', level: 2 })
-    ).toHaveCSS('clip-path', 'inset(50%)');
+      strip.getByRole('heading', { name: 'Selected work', level: 2 })
+    ).toBeVisible();
     await expect(clients).toHaveCSS('display', 'grid');
     await expect(strip.getByRole('button')).toHaveCount(0);
     expect(
@@ -140,8 +156,9 @@ test.describe('Homepage', () => {
     await expect(clients).toHaveRole('list');
     await expect(clients).toHaveAccessibleName('');
     await expect(clients.getByRole('link')).toHaveCount(0);
-    const logos = clients.getByRole('img');
+    const logos = clients.locator('img');
     await expect(logos).toHaveCount(20);
+    await expect(clients.getByRole('img')).toHaveCount(0);
 
     for (const name of [
       'Mastercard',
@@ -165,7 +182,10 @@ test.describe('Homepage', () => {
       'Clinical Practice Research Datalink',
       'Osborne & Little',
     ]) {
-      const logo = clients.getByRole('img', { name, exact: true });
+      const label = clients.getByText(name, { exact: true });
+      await expect(label).toBeVisible();
+      const logo = label.locator('..').locator('img');
+      await expect(logo).toHaveAttribute('alt', '');
       await expect(logo).toHaveAttribute('src', /\.svg$/);
       await logo.scrollIntoViewIfNeeded();
       await expect

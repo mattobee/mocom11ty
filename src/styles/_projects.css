@@ -107,16 +107,23 @@
   );
   gap: var(--space-m);
   margin: 0;
+  font-size: var(--step--1);
+  text-align: center;
+
+  li {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: var(--space-2xs);
+    overflow-wrap: anywhere;
+  }
 
   img {
     inline-size: 100%;
     max-inline-size: 8rem;
     block-size: 4rem;
-    margin-inline: auto;
     object-fit: contain;
     color-scheme: light dark;
-    font-size: var(--step--1);
-    text-align: center;
   }
 }
 
