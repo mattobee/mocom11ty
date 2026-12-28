@@ -13,11 +13,13 @@ test.describe('Homepage', () => {
     expect(accessibilityScanResults.violations).toEqual([]);
   });
 
-  test('lists exactly three linked logo cards immediately below the hero', async ({
+  test('lists exactly three linked logo cards immediately below the intro', async ({
     page,
   }) => {
     await page.goto('/');
-    const projects = page.locator('main .hero + ul');
+    const intro = page.locator('main .homepage__intro');
+    const projects = page.locator('.homepage__intro + .homepage-projects');
+    await expect(intro.locator('p')).toHaveCount(2);
     await expect(projects).toHaveRole('list');
 
     const cards = projects.getByRole('listitem');
@@ -58,6 +60,13 @@ test.describe('Homepage', () => {
         new URL(page.url()).origin
       );
     }
+
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(320);
   });
 
   test('keeps project links visible and keyboard operable without images', async ({
@@ -74,7 +83,7 @@ test.describe('Homepage', () => {
     );
     await page.goto('/');
 
-    const projects = page.locator('main .hero + ul');
+    const projects = page.locator('main .homepage-projects');
     const eventua11y = projects.getByRole('link', {
       name: 'Eventua11y',
       exact: true,
@@ -111,17 +120,28 @@ test.describe('Homepage', () => {
     await expect(page).toHaveURL('https://ablebase.org/');
   });
 
-  test('shows client logos below the project cards without links', async ({
-    page,
-  }) => {
+  test('shows a static, unlinked grid of client logos', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/');
 
-    const clients = page.locator('main .hero + ul + ul');
+    const strip = page.locator('.homepage-projects + .homepage-client-strip');
+    const clients = strip.getByRole('list');
+    await expect(
+      strip.getByRole('heading', { name: 'Past clients', level: 2 })
+    ).toHaveCSS('clip-path', 'inset(50%)');
+    await expect(clients).toHaveCSS('display', 'grid');
+    await expect(strip.getByRole('button')).toHaveCount(0);
+    expect(
+      await strip.evaluate(
+        (element) => element.getAnimations({ subtree: true }).length
+      )
+    ).toBe(0);
     await expect(clients).toHaveRole('list');
     await expect(clients).toHaveAccessibleName('');
     await expect(clients.getByRole('link')).toHaveCount(0);
-    await expect(clients.getByRole('img')).toHaveCount(6);
+    const logos = clients.getByRole('img');
+    await expect(logos).toHaveCount(20);
 
     for (const name of [
       'Mastercard',
@@ -130,6 +150,20 @@ test.describe('Homepage', () => {
       'GitHub',
       'McKinsey & Company',
       'Winsor & Newton',
+      'Graze',
+      'Toys R Us',
+      'Hornby',
+      'Sony World Photography Awards',
+      'Royal College of Speech and Language Therapists',
+      'Work-Happy',
+      'Virgin Media O2',
+      'KidneyIntelX',
+      'Commonwealth of Pennsylvania',
+      'New York State',
+      'Sofology',
+      'Medicines and Healthcare products Regulatory Agency',
+      'Clinical Practice Research Datalink',
+      'Osborne & Little',
     ]) {
       const logo = clients.getByRole('img', { name, exact: true });
       await expect(logo).toHaveAttribute('src', /\.svg$/);
@@ -142,6 +176,18 @@ test.describe('Homepage', () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBe(320);
+
+    const homepageMarks = await logos.evaluateAll((images) =>
+      images.map((image) => new URL(image.src).pathname)
+    );
+    expect(new Set(homepageMarks).size).toBe(homepageMarks.length);
+    await page.goto('/projects/');
+    const projectMarks = await page
+      .locator('.project__mark')
+      .evaluateAll((images) =>
+        images.map((image) => new URL(image.src).pathname)
+      );
+    expect(homepageMarks).toEqual(expect.arrayContaining(projectMarks));
   });
 
   test('should display the site header', async ({ page }) => {

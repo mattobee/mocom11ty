@@ -1,3 +1,17 @@
+.homepage__intro > p {
+  max-inline-size: 29em;
+}
+
+.homepage__headline {
+  font-family: 'Overpass Variable';
+  font-size: var(--step-5);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
 .homepage-projects {
   display: grid;
   gap: var(--space-s);
@@ -8,15 +22,29 @@
     min-inline-size: 0;
   }
 
+  .homepage-projects__eventua11y {
+    --project-brand: #650fca;
+  }
+
+  .homepage-projects__slow-down-design {
+    --project-brand: #fc0;
+    --project-ink: var(--color-grey-700);
+  }
+
+  .homepage-projects__ablebase {
+    --project-brand: #2a55e2;
+  }
+
   a {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 1fr auto;
     padding: 0;
     border-radius: var(--border-radius-l);
-    background-color: var(--color-lowlight-bg);
+    background-color: var(--project-brand);
+    background-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 14%));
     box-shadow: none;
-    color: var(--color-fg);
+    color: var(--project-ink, var(--color-white));
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -33,39 +61,17 @@
     padding: var(--space-l) var(--space-s);
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
-    background-color: color-mix(in srgb, currentColor 6%, transparent);
+    background-color: rgb(0 0 0 / 5%);
     font-size: var(--step--1);
     text-wrap: balance;
   }
 
   a:hover {
-    background-color: var(--nav-hover-bg);
-  }
-
-  @media (prefers-color-scheme: light) {
-    a {
-      background-color: color-mix(
-        in srgb,
-        var(--color-grey-50) 65%,
-        var(--color-grey-200)
-      );
-    }
-
-    a:hover {
-      background-color: color-mix(
-        in srgb,
-        var(--color-grey-50) 20%,
-        var(--color-grey-200)
-      );
-    }
-
-    .homepage-projects__description {
-      background-color: color-mix(in srgb, currentColor 4%, transparent);
-    }
+    background-color: color-mix(in srgb, var(--project-brand) 88%, black);
   }
 
   a:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid var(--color-fg);
     outline-offset: 0.2em;
   }
 
@@ -77,17 +83,30 @@
     margin-block: var(--space-xl);
     object-fit: contain;
     color-scheme: light dark;
+
+    @media (forced-colors: none) {
+      filter: brightness(0) invert(1);
+    }
   }
 
   .homepage-projects__slow-down-logo {
-    block-size: 5.25rem;
+    block-size: 6.25rem;
+    margin-block: calc(var(--space-xl) - 0.5rem);
+
+    @media (forced-colors: none) {
+      filter: brightness(0);
+    }
   }
 }
 
 .homepage-clients {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-  gap: var(--space-s);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, clamp(7rem, 14vi, 10rem)), 1fr)
+  );
+  gap: var(--space-m);
+  margin: 0;
 
   img {
     inline-size: 100%;
@@ -102,7 +121,6 @@
 }
 
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  .homepage-projects img,
   .homepage-clients img,
   .project__mark {
     @media (prefers-color-scheme: light) {

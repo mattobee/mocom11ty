@@ -2,40 +2,56 @@
 layout: layouts/base.njk
 ---
 
-<div class="container flow flow-xl">
-    <div class="hero">
-        <h1 class="sr-only">Matt Obee</h1>
-        <p class="hero__headline">I’m a design technologist specialising in accessibility.</p>
-        <p>From small charities to global enterprises, retailers to government agencies, I’ve worked on projects across a broad spectrum of industries for a wide range of clients.</p>
-        <p class="mb-0 text-lg"><strong>I make software work better for people, like you.</strong></p>
+<h1 class="sr-only">Matt Obee</h1>
+<div class="homepage container flow flow-xl">
+    <div class="homepage__intro flow flow-s">
+        <p class="homepage__headline">I’m a design technologist specialising in accessibility.</p>
+        <p class="text-lg">I make software work better for the people who use it. Over the past 20 years, I’ve worked with small charities, retailers, government agencies and global companies on projects ranging from online shops to public health apps.</p>
     </div>
     <ul class="homepage-projects" role="list">
-        <li>
+        <li class="homepage-projects__eventua11y">
             <a href="https://eventua11y.com/" aria-labelledby="eventua11y-logo" aria-describedby="eventua11y-description">
                 <img id="eventua11y-logo" src="/images/projects/eventua11y.svg" alt="Eventua11y" width="261" height="85">
                 <span id="eventua11y-description" class="homepage-projects__description">A calendar of accessibility and inclusive design events</span>
             </a>
         </li>
-        <li>
+        <li class="homepage-projects__slow-down-design">
             <a href="https://slowdown.design/" aria-labelledby="slow-down-design-logo" aria-describedby="slow-down-design-description">
                 <img id="slow-down-design-logo" class="homepage-projects__slow-down-logo" src="/images/projects/slow-down-design.svg" alt="Slow Down Design" width="452" height="334">
                 <span id="slow-down-design-description" class="homepage-projects__description">An agent plugin that shows how AI makes design decisions</span>
             </a>
         </li>
-        <li>
+        <li class="homepage-projects__ablebase">
             <a href="https://ablebase.org/" aria-labelledby="ablebase-logo" aria-describedby="ablebase-description">
                 <img id="ablebase-logo" src="/images/projects/ablebase.svg" alt="Ablebase" width="961" height="164">
                 <span id="ablebase-description" class="homepage-projects__description">A platform for managing accessibility across teams</span>
             </a>
         </li>
     </ul>
-    <ul class="homepage-clients" role="list">
-        <li><img src="/images/clients/mastercard.svg" alt="Mastercard" width="999" height="776" loading="lazy"></li>
-        <li><img src="/images/clients/harrods.svg" alt="Harrods" width="248" height="108" loading="lazy"></li>
-        <li><img src="/images/clients/holiday-extras.svg" alt="Holiday Extras" width="230" height="150" loading="lazy"></li>
-        <li><img src="/images/clients/github.svg" alt="GitHub" width="416" height="95" loading="lazy"></li>
-        <li><img src="/images/clients/mckinsey.svg" alt="McKinsey &amp; Company" width="39" height="12" loading="lazy"></li>
-        <li><img src="/images/clients/winsor-newton.svg" alt="Winsor &amp; Newton" width="246" height="228" loading="lazy"></li>
-    </ul>
+    <section class="homepage-client-strip">
+        <h2 class="sr-only">Past clients</h2>
+        <ul class="homepage-clients" role="list">
+            <li><img src="/images/clients/mastercard.svg" alt="Mastercard" width="999" height="776" loading="lazy"></li>
+            <li><img src="/images/clients/harrods.svg" alt="Harrods" width="248" height="108" loading="lazy"></li>
+            <li><img src="/images/clients/holiday-extras.svg" alt="Holiday Extras" width="230" height="150" loading="lazy"></li>
+            <li><img src="/images/clients/github.svg" alt="GitHub" width="416" height="95" loading="lazy"></li>
+            <li><img src="/images/clients/mckinsey.svg" alt="McKinsey &amp; Company" width="39" height="12" loading="lazy"></li>
+            <li><img src="/images/clients/winsor-newton.svg" alt="Winsor &amp; Newton" width="246" height="228" loading="lazy"></li>
+            <li><img src="/images/projects/graze.svg" alt="Graze" width="1088" height="622" loading="lazy"></li>
+            <li><img src="/images/projects/toysrus.svg" alt="Toys R Us" width="2158" height="556" loading="lazy"></li>
+            <li><img src="/images/projects/hornby.svg" alt="Hornby" width="252" height="66" loading="lazy"></li>
+            <li><img src="/images/projects/wpo.svg" alt="Sony World Photography Awards" width="519" height="232" loading="lazy"></li>
+            <li><img src="/images/projects/rcslt.svg" alt="Royal College of Speech and Language Therapists" width="300" height="52" loading="lazy"></li>
+            <li><img src="/images/projects/workhappy.svg" alt="Work-Happy" width="1055" height="543" loading="lazy"></li>
+            <li><img src="/images/projects/virgin-media-o2.svg" alt="Virgin Media O2" width="320" height="151" loading="lazy"></li>
+            <li><img src="/images/projects/kidneyintelx.svg" alt="KidneyIntelX" width="212" height="102" loading="lazy"></li>
+            <li><img src="/images/projects/pennsylvania.svg" alt="Commonwealth of Pennsylvania" width="167" height="41" loading="lazy"></li>
+            <li><img src="/images/projects/new-york-state.svg" alt="New York State" width="91" height="55" loading="lazy"></li>
+            <li><img src="/images/projects/sofology.svg" alt="Sofology" width="444" height="128" loading="lazy"></li>
+            <li><img src="/images/projects/mhra.svg" alt="Medicines and Healthcare products Regulatory Agency" width="625" height="160" loading="lazy"></li>
+            <li><img src="/images/projects/cprd.svg" alt="Clinical Practice Research Datalink" width="676" height="208" loading="lazy"></li>
+            <li><img src="/images/projects/osborne-and-little.svg" alt="Osborne &amp; Little" width="53" height="17" loading="lazy"></li>
+        </ul>
+    </section>
     {% include "logo-ink.njk" %}
 </div>
