@@ -40,19 +40,23 @@
 .social__link {
   border: none;
   box-shadow: none;
-  color: var(--footer-color-link);
+  color: var(--color-fg);
   margin-right: var(--space-2xs);
 }
 
 .social__link:hover,
 .social__link:active,
-.social__link:focus {
+.social__link:focus-visible {
   box-shadow: none;
-  color: var(--color-primary-dark);
+  color: var(--footer-color-link);
 }
 
 .a11y-webring-club {
-  background: var(--color-grey-800);
+  background: var(--color-grey-100);
+
+  @media (prefers-color-scheme: dark) {
+    background: var(--color-grey-800);
+  }
   border-radius: var(--border-radius-l);
   margin-bottom: 1rem;
   padding: var(--space-m);

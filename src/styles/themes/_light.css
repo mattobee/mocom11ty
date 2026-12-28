@@ -29,9 +29,9 @@
   --nav-hover-fg: var(--color-grey-600);
 
   /* Footer */
-  --footer-color-bg: var(--color-grey-600);
-  --footer-color-muted-fg: var(--color-grey-400);
-  --footer-color-link: var(--color-primary);
+  --footer-color-bg: var(--color-bg);
+  --footer-color-muted-fg: var(--color-muted-fg);
+  --footer-color-link: var(--color-greener-800);
 
   /* Page header */
   --page-header-color-bg: var(--color-primary);
