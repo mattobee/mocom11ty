@@ -3,6 +3,24 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test.describe('Homepage', () => {
+  const destinations = [
+    [
+      'Eventua11y',
+      'https://eventua11y.com/',
+      'A calendar of accessibility and inclusive design events',
+    ],
+    [
+      'Slow Down Design',
+      'https://slowdown.design/',
+      'An agent plugin that shows how AI makes design decisions',
+    ],
+    [
+      'Ablebase',
+      'https://ablebase.org/',
+      'A platform for managing accessibility across teams',
+    ],
+  ];
+
   test('should load successfully', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(
@@ -24,29 +42,10 @@ test.describe('Homepage', () => {
 
     const cards = projects.getByRole('listitem');
     await expect(cards).toHaveCount(3);
-    const destinations = [
-      [
-        'Eventua11y',
-        'https://eventua11y.com/',
-        'A calendar of accessibility and inclusive design events',
-      ],
-      [
-        'Slow Down Design',
-        'https://slowdown.design/',
-        'An agent plugin that shows how AI makes design decisions',
-      ],
-      [
-        'Ablebase',
-        'https://ablebase.org/',
-        'A platform for managing accessibility across teams',
-      ],
-    ];
-
     for (const [index, [name, url, description]] of destinations.entries()) {
       const links = cards.nth(index).getByRole('link');
       await expect(links).toHaveCount(1);
-      await expect(links).toHaveAccessibleName(name);
-      await expect(links).toHaveAccessibleDescription(description);
+      await expect(links).toHaveAccessibleName(`${name} ${description}`);
       await expect(links.getByText(description, { exact: true })).toBeVisible();
       await expect(links).toHaveAttribute('href', url);
       await expect(links).not.toHaveAttribute('target', /.+/);
@@ -84,22 +83,16 @@ test.describe('Homepage', () => {
     await page.goto('/');
 
     const projects = page.locator('main .homepage-projects');
-    const eventua11y = projects.getByRole('link', {
-      name: 'Eventua11y',
-      exact: true,
-    });
-    const slowDown = projects.getByRole('link', {
-      name: 'Slow Down Design',
-      exact: true,
-    });
-    const ablebase = projects.getByRole('link', {
-      name: 'Ablebase',
-      exact: true,
-    });
+    const links = destinations.map(([name, , description]) =>
+      projects.getByRole('link', {
+        name: `${name} ${description}`,
+        exact: true,
+      })
+    );
+    const [eventua11y, slowDown, ablebase] = links;
 
-    for (const link of [eventua11y, slowDown, ablebase]) {
+    for (const link of links) {
       await expect(link).toBeVisible();
-      await expect(link).toHaveAccessibleDescription(/\S/);
       await expect
         .poll(() => link.getByRole('img').evaluate((img) => img.naturalWidth))
         .toBe(0);
