@@ -159,6 +159,7 @@
   .project__description {
     max-inline-size: 60ch;
     margin-block-end: 0;
+    text-wrap: pretty;
   }
 
   .project__meta {
@@ -171,7 +172,7 @@
     inline-size: min(100%, 16rem);
     block-size: auto;
     max-block-size: 5rem;
-    margin-block-end: var(--space-xl);
+    margin-block-end: var(--space-m);
     object-fit: contain;
     object-position: left top;
     color-scheme: light dark;
@@ -179,6 +180,11 @@
 
   @media (min-width: 52rem) {
     grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    .project__mark {
+      block-size: 5rem;
+      margin-block-end: var(--space-xl);
+    }
 
     > .project {
       grid-column: span 4;

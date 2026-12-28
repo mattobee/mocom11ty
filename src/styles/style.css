@@ -96,6 +96,11 @@ dt {
 }
 
 .skip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 2;
+  overflow-wrap: anywhere;
   padding: var(--space-2xs);
   transition: none;
   .container {
@@ -105,13 +110,7 @@ dt {
 }
 
 .skip:not(:focus):not(:active) {
-  position: absolute;
-  top: -1000px;
-  left: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
 }
 
 .skip:focus {

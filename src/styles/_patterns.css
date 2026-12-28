@@ -90,6 +90,7 @@
 
 .social {
   display: flex;
+  flex-wrap: wrap;
   font-size: 2rem;
   list-style-type: none;
   margin: 1rem 0;
@@ -117,6 +118,8 @@
   margin-bottom: 1rem;
   padding: var(--space-m);
   width: fit-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   li {
     @media (min-width: 768px) {
       display: inline-block;
@@ -143,6 +146,8 @@ h1:not(.page-header--child h1) {
 .page-header {
   background-color: var(--page-header-color-bg);
   color: var(--page-header-color-fg);
+  overflow-wrap: anywhere;
+
   @media (min-width: 768px) {
     padding-top: var(--space-2xl);
   }
@@ -150,7 +155,7 @@ h1:not(.page-header--child h1) {
     content: '';
     display: block;
     height: var(--space-xs);
-    width: var(--space-3xl);
+    width: min(100%, var(--space-3xl));
     background-color: var(--page-header-accent-color);
     border-radius: 1000px;
     margin-top: var(--space-m);
@@ -158,6 +163,26 @@ h1:not(.page-header--child h1) {
     animation-name: animate-sausage;
     animation-fill-mode: backwards;
     animation-timing-function: ease-out;
+  }
+}
+
+@media (width < 768px) {
+  .page-header--compact {
+    > .container {
+      padding-block: var(--space-s);
+    }
+
+    h1 {
+      font-size: var(--step-6);
+    }
+
+    .content::after {
+      margin-block-start: var(--space-s);
+    }
+
+    + .container {
+      padding-block-start: var(--space-m);
+    }
   }
 }
 

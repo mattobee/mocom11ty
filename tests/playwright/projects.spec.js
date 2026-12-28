@@ -38,6 +38,12 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   const covidFirst = await covidCards.first().boundingBox();
   const covidSecond = await covidCards.last().boundingBox();
   expect(covidFirst.y).toBe(covidSecond.y);
+  const covidHeadings = await covidCards
+    .getByRole('heading')
+    .evaluateAll((headings) =>
+      headings.map((heading) => heading.getBoundingClientRect().top)
+    );
+  expect(covidHeadings[0]).toBe(covidHeadings[1]);
   expect(covidFirst.width).toBeCloseTo(covidSecond.width);
   expect(covidFirst.x).toBeCloseTo(first.x);
   expect(covidSecond.x + covidSecond.width).toBeCloseTo(
@@ -99,4 +105,29 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     320
   );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test('Projects reflows with enlarged text and skips to main without shifting the masthead', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/projects/');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320
+  );
+
+  const masthead = page.getByRole('banner');
+  const before = await masthead.boundingBox();
+  const skipLink = page.getByRole('link', { name: 'Skip to main content' });
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport();
+  expect((await masthead.boundingBox()).y).toBe(before.y);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  expect(errors).toEqual([]);
 });
