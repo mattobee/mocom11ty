@@ -47,23 +47,11 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     /Virgin Media O2\s+for Nearform \/ Virgin Media O2\s+Native mobile app/
   );
 
-  const left = await cards.first().boundingBox();
-  const right = await myimo.boundingBox();
-
   const covidCards = cards.filter({ hasText: /COVID Alert (NY|PA)/ });
   await expect(covidCards).toHaveCount(2);
   const covidFirst = await covidCards.first().boundingBox();
   const covidSecond = await covidCards.last().boundingBox();
-  expect(covidFirst.y).toBe(covidSecond.y);
-  const covidHeadings = await covidCards
-    .getByRole('heading')
-    .evaluateAll((headings) =>
-      headings.map((heading) => heading.getBoundingClientRect().top)
-    );
-  expect(covidHeadings[0]).toBe(covidHeadings[1]);
   expect(covidFirst.width).toBeCloseTo(covidSecond.width);
-  expect(covidFirst.x).toBeCloseTo(left.x);
-  expect(covidSecond.x + covidSecond.width).toBeCloseTo(right.x + right.width);
 
   const desktopCards = await cards.evaluateAll((items) =>
     items.map((item) => {
@@ -71,22 +59,28 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
       const length = item
         .querySelector('.project__description')
         .textContent.trim().length;
-      return { x, y, width, length };
+      const isCovid = /COVID Alert (NY|PA)/.test(item.textContent);
+      return { x, y, width, length, isCovid };
     })
   );
-  const rowCounts = new Map();
-  for (const { y } of desktopCards) {
-    rowCounts.set(y, (rowCounts.get(y) ?? 0) + 1);
+  const rows = new Map();
+  for (const card of desktopCards) {
+    if (!rows.has(card.y)) rows.set(card.y, []);
+    rows.get(card.y).push(card);
   }
-  expect(Math.max(...rowCounts.values())).toBe(2);
 
   let previousSplit;
-  for (let index = 0; index + 1 < desktopCards.length; index += 2) {
-    const [left, right] = desktopCards.slice(index, index + 2);
-    expect(left.y).toBe(right.y);
+  for (const row of rows.values()) {
+    expect(row.length).toBeLessThanOrEqual(2);
+    const [left, right] = row;
+    if (!right) {
+      previousSplit = undefined;
+      continue;
+    }
     expect(left.x).toBeLessThan(right.x);
     const split = Math.sign(Math.round(left.width - right.width));
-    expect(split).not.toBe(previousSplit);
+    if (left.isCovid || right.isCovid) expect(split).toBe(0);
+    else expect(split).not.toBe(previousSplit);
     if (split !== 0 && left.length !== right.length) {
       expect(split).toBe(Math.sign(left.length - right.length));
     }

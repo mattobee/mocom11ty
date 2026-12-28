@@ -25,7 +25,8 @@ compactHeader: true
 } %}
 <div class="container">
     <ul role="list" class="projects">
-        {% set projects = collections.project | reverse | swapProjects('osborne-and-little', 'kidneyintelx') %}
+        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little']) %}
+        {% set covidProjects = ['covidny', 'covidpy'] %}
         {% set unpaired = (projects | length) % 2 %}
         {% set split = '' %}
         {% for project in projects %}
@@ -39,7 +40,7 @@ compactHeader: true
             {% set next = projects[loop.index0 + 1] %}
             {% if next %}
                 {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
-                {% set split = 'equal' if project.fileSlug === 'covidny' or project.fileSlug === 'covidpy' or preferred === split else preferred %}
+                {% set split = 'equal' if project.fileSlug in covidProjects or next.fileSlug in covidProjects or preferred === split else preferred %}
             {% else %}
                 {% set split = '' %}
             {% endif %}
