@@ -32,12 +32,12 @@ test.describe('Homepage', () => {
       const links = cards.nth(index).getByRole('link');
       await expect(links).toHaveCount(1);
       await expect(links).toHaveAccessibleName(name);
-      await expect(links).toHaveText(name);
+      await expect(links).toHaveText('');
       await expect(links).toHaveAttribute('href', url);
       await expect(links).not.toHaveAttribute('target', /.+/);
 
-      const logo = links.locator('img');
-      await expect(logo).toHaveAttribute('alt', '');
+      const logo = links.getByRole('img', { name, exact: true });
+      await expect(logo).toHaveAttribute('alt', name);
       await expect
         .poll(() => logo.evaluate((img) => img.naturalWidth))
         .toBeGreaterThan(0);
@@ -77,6 +77,9 @@ test.describe('Homepage', () => {
 
     for (const link of [eventua11y, slowDown, ablebase]) {
       await expect(link).toBeVisible();
+      await expect
+        .poll(() => link.getByRole('img').evaluate((img) => img.naturalWidth))
+        .toBe(0);
     }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)
