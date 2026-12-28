@@ -53,31 +53,6 @@ compactHeader: true
         {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
             {% set sizeClass = ' project--wide' %}
         {% endif %}
-        {% if project.data.casestudy %}
-        <li class="project project--casestudy{{ sizeClass }}">
-            <h2 class="project__name">{{ headline }}</h2>
-            <p class="project__description">{{ project.data.description }}</p>
-            <div class="project__meta">
-                {% if headline !== project.data.title %}
-                <span class="project__label">{{ project.data.title }}</span>
-                {% endif %}
-                <div class="project__client muted">for {{ project.data.client }}</div>
-                {% if project.data.type and project.data.typedesc %}
-                <span class="project__type">
-                {% if project.data.type === 'responsive' %}
-                    {% icon "monitor-smartphone" %}
-                {% elif project.data.type === 'native' %}
-                    {% icon "smartphone" %}
-                {% elif project.data.type === 'desktop' %}
-                    {% icon "laptop" %}
-                {% endif %}
-                {{ project.data.typedesc }}
-                </span>
-                {% endif %}
-            </div>
-            <a class="project__casestudy" href="/" aria-label="{{ project.data.title }}">Read the case study {% icon "arrow-right" %}</a>
-        </li>
-        {% else %}
         <li class="project{{ sizeClass }}">
             {% set mark = projectMarks[project.fileSlug] %}
             {% if mark %}
@@ -98,14 +73,12 @@ compactHeader: true
                         {% icon "smartphone" %}
                     {% elif project.data.type === 'desktop' %}
                         {% icon "laptop" %}
-                    {% else %}
                     {% endif %}
                     {{ project.data.typedesc }}
                 </span>
                 {% endif %}
             </div>
         </li>
-        {% endif %}
         {% endfor %}
     </ul>
     {% include "logo-ink.njk" %}
