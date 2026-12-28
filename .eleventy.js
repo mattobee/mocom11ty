@@ -35,6 +35,21 @@ export default function (eleventyConfig) {
 
   // Add filters
   markdownFilter(eleventyConfig);
+  eleventyConfig.addFilter(
+    'swapProjects',
+    (projects, firstSlug, secondSlug) => {
+      const first = projects.findIndex(
+        (project) => project.fileSlug === firstSlug
+      );
+      const second = projects.findIndex(
+        (project) => project.fileSlug === secondSlug
+      );
+      if (first < 0 || second < 0) return projects;
+      const ordered = [...projects];
+      [ordered[first], ordered[second]] = [ordered[second], ordered[first]];
+      return ordered;
+    }
+  );
 
   // Add shortcodes
   randomPhrase(eleventyConfig);

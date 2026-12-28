@@ -169,6 +169,10 @@
     color-scheme: light dark;
   }
 
+  .project__mark[src$='/osborne-and-little.svg'] {
+    max-inline-size: 8rem;
+  }
+
   @media (min-width: 52rem) {
     grid-template-columns: repeat(10, minmax(0, 1fr));
 
@@ -189,7 +193,8 @@
       grid-column: span 5;
     }
 
-    > .project:last-child:nth-child(odd) {
+    > .project.project--full,
+    > .project:only-child {
       grid-column: 1 / -1;
     }
   }

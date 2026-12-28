@@ -12,6 +12,8 @@ compactHeader: true
     hornby: ["projects/hornby.svg", 252, 66],
     kidneyintelx: ["projects/kidneyintelx.svg", 212, 102],
     mastercard: ["clients/mastercard.svg", 999, 776],
+    myimo: ["clients/mckinsey.svg", 39, 12],
+    "osborne-and-little": ["projects/osborne-and-little.svg", 53, 17],
     rcslt: ["projects/rcslt.svg", 300, 52],
     sofology: ["projects/sofology.svg", 444, 128],
     toysrus: ["projects/toysrus.svg", 2158, 556],
@@ -23,12 +25,17 @@ compactHeader: true
 } %}
 <div class="container">
     <ul role="list" class="projects">
-        {% set projects = collections.project | reverse %}
+        {% set projects = collections.project | reverse | swapProjects('osborne-and-little', 'kidneyintelx') %}
+        {% set unpaired = (projects | length) % 2 %}
         {% set split = '' %}
         {% for project in projects %}
         {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
-        {% set isLeft = loop.index0 % 2 === 0 %}
-        {% if isLeft %}
+        {% set isSolo = unpaired and loop.index === 3 %}
+        {% set offset = unpaired if loop.index > 3 else 0 %}
+        {% set isLeft = (loop.index0 - offset) % 2 === 0 %}
+        {% if isSolo %}
+            {% set split = '' %}
+        {% elif isLeft %}
             {% set next = projects[loop.index0 + 1] %}
             {% if next %}
                 {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
@@ -38,7 +45,9 @@ compactHeader: true
             {% endif %}
         {% endif %}
         {% set sizeClass = '' %}
-        {% if split === 'equal' %}
+        {% if isSolo %}
+            {% set sizeClass = ' project--full' %}
+        {% elif split === 'equal' %}
             {% set sizeClass = ' project--half' %}
         {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
             {% set sizeClass = ' project--wide' %}

@@ -13,25 +13,42 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   const cards = projects.getByRole('listitem');
   const titles = projects.getByRole('heading', { level: 2 });
   const desktopOrder = await titles.allTextContents();
-  expect(desktopOrder[0]).toBe('One app for Virgin Media and O2');
+  expect(desktopOrder[0]).toBe('Ordering kidney tests and viewing the results');
+  expect(desktopOrder[3]).toBe(
+    'Osborne & Little’s fabric and wallpaper collections'
+  );
+  const osborne = cards.nth(3);
+  await expect(
+    osborne.getByText('for Red Ant / Osborne & Little')
+  ).toBeVisible();
+  expect(desktopOrder[1]).toBe(
+    'A platform for managing mergers and acquisitions'
+  );
+  const myimo = cards.nth(1);
+  await expect(myimo.getByText('myIMO', { exact: true })).toBeVisible();
+  await expect(myimo.getByText('for McKinsey & Company')).toBeVisible();
+  await expect(myimo).not.toContainText('Nearform');
+  await expect(myimo.locator('img')).toHaveAttribute(
+    'src',
+    '/images/clients/mckinsey.svg'
+  );
+  const virginMedia = cards.nth(2);
+  expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
   expect(desktopOrder.at(-1)).toBe(
     'Online shops and communities for classic toy brands'
   );
   await expect(
-    cards.first().getByText('Virgin Media O2', { exact: true })
+    virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
-  const footer = cards
-    .first()
-    .locator('.project__description + .project__meta:last-child');
+  const footer = virginMedia.locator(
+    '.project__description + .project__meta:last-child'
+  );
   await expect(footer).toHaveText(
     /Virgin Media O2\s+for Nearform \/ Virgin Media O2\s+Native mobile app/
   );
 
-  const first = await cards.nth(0).boundingBox();
-  const second = await cards.nth(1).boundingBox();
-  expect(first.y).toBe(second.y);
-  expect(first.width).toBeGreaterThan(second.width);
-  expect(first.x).toBeLessThan(second.x);
+  const left = await cards.first().boundingBox();
+  const right = await myimo.boundingBox();
 
   const covidCards = cards.filter({ hasText: /COVID Alert (NY|PA)/ });
   await expect(covidCards).toHaveCount(2);
@@ -45,10 +62,8 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     );
   expect(covidHeadings[0]).toBe(covidHeadings[1]);
   expect(covidFirst.width).toBeCloseTo(covidSecond.width);
-  expect(covidFirst.x).toBeCloseTo(first.x);
-  expect(covidSecond.x + covidSecond.width).toBeCloseTo(
-    second.x + second.width
-  );
+  expect(covidFirst.x).toBeCloseTo(left.x);
+  expect(covidSecond.x + covidSecond.width).toBeCloseTo(right.x + right.width);
 
   const desktopCards = await cards.evaluateAll((items) =>
     items.map((item) => {
@@ -59,6 +74,12 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
       return { x, y, width, length };
     })
   );
+  const rowCounts = new Map();
+  for (const { y } of desktopCards) {
+    rowCounts.set(y, (rowCounts.get(y) ?? 0) + 1);
+  }
+  expect(Math.max(...rowCounts.values())).toBe(2);
+
   let previousSplit;
   for (let index = 0; index + 1 < desktopCards.length; index += 2) {
     const [left, right] = desktopCards.slice(index, index + 2);
@@ -73,7 +94,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   }
 
   const marks = projects.locator('img');
-  await expect(marks).toHaveCount(16);
+  await expect(marks).toHaveCount(18);
   for (const mark of await marks.all()) {
     await expect(mark).toHaveAttribute('alt', '');
     await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
