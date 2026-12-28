@@ -6,10 +6,10 @@
     --color-primary-bg: var(--color-primary);
     --color-primary-fg: var(--color-grey-800);
     --color-secondary-bg: var(--color-secondary);
-    --color-secondary-fg: var(--color-white);
+    --color-secondary-fg: var(--color-fg);
     --color-bg: var(--color-grey-800);
-    --color-fg: var(--color-white);
-    --color-bg-inverse: var(--color-white);
+    --color-fg: var(--color-grey-100);
+    --color-bg-inverse: var(--color-fg);
     --color-fg-inverse: var(--color-grey-800);
     --color-muted-bg: var(--color-grey-900);
     --color-muted-fg: var(--color-grey-300);
@@ -28,7 +28,7 @@
     --nav-active-bg: var(--color-primary);
     --nav-active-fg: var(--color-fg-inverse);
     --nav-hover-bg: var(--color-grey-600);
-    --nav-hover-fg: var(--color-white);
+    --nav-hover-fg: var(--color-fg);
 
     /* Footer */
     --footer-color-bg: var(--color-grey-900);
@@ -37,7 +37,7 @@
 
     /* Page header */
     --page-header-color-bg: var(--color-grey-900);
-    --page-header-color-fg: var(--color-white);
+    --page-header-color-fg: var(--color-fg);
     --page-header-child-color-bg: none;
     --page-header-child-color-fg: none;
     --page-header-accent-color: var(--color-primary);
