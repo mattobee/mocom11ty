@@ -123,13 +123,7 @@
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
   .homepage-clients img,
   .project__mark {
-    @media (prefers-color-scheme: light) {
-      filter: url(#project-logo-ink);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      opacity: 0.9;
-    }
+    filter: url(#project-logo-ink);
   }
 }
 
