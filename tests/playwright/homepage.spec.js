@@ -23,16 +23,29 @@ test.describe('Homepage', () => {
     const cards = projects.getByRole('listitem');
     await expect(cards).toHaveCount(3);
     const destinations = [
-      ['Eventua11y', 'https://eventua11y.com/'],
-      ['Slow Down Design', 'https://slowdown.design/'],
-      ['Ablebase', 'https://ablebase.org/'],
+      [
+        'Eventua11y',
+        'https://eventua11y.com/',
+        'A calendar of accessibility and inclusive design events',
+      ],
+      [
+        'Slow Down Design',
+        'https://slowdown.design/',
+        'An agent plugin that shows how AI makes design decisions',
+      ],
+      [
+        'Ablebase',
+        'https://ablebase.org/',
+        'A platform for managing accessibility across teams',
+      ],
     ];
 
-    for (const [index, [name, url]] of destinations.entries()) {
+    for (const [index, [name, url, description]] of destinations.entries()) {
       const links = cards.nth(index).getByRole('link');
       await expect(links).toHaveCount(1);
       await expect(links).toHaveAccessibleName(name);
-      await expect(links).toHaveText('');
+      await expect(links).toHaveAccessibleDescription(description);
+      await expect(links.getByText(description, { exact: true })).toBeVisible();
       await expect(links).toHaveAttribute('href', url);
       await expect(links).not.toHaveAttribute('target', /.+/);
 
@@ -77,6 +90,7 @@ test.describe('Homepage', () => {
 
     for (const link of [eventua11y, slowDown, ablebase]) {
       await expect(link).toBeVisible();
+      await expect(link).toHaveAccessibleDescription(/\S/);
       await expect
         .poll(() => link.getByRole('img').evaluate((img) => img.naturalWidth))
         .toBe(0);
@@ -95,6 +109,39 @@ test.describe('Homepage', () => {
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('https://ablebase.org/');
+  });
+
+  test('shows client logos below the project cards without links', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/');
+
+    const clients = page.locator('main .hero + ul + ul');
+    await expect(clients).toHaveRole('list');
+    await expect(clients).toHaveAccessibleName('');
+    await expect(clients.getByRole('link')).toHaveCount(0);
+    await expect(clients.getByRole('img')).toHaveCount(6);
+
+    for (const name of [
+      'Mastercard',
+      'Harrods',
+      'Holiday Extras',
+      'GitHub',
+      'McKinsey & Company',
+      'Winsor & Newton',
+    ]) {
+      const logo = clients.getByRole('img', { name, exact: true });
+      await expect(logo).toHaveAttribute('src', /\.svg$/);
+      await logo.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => logo.evaluate((img) => img.naturalWidth))
+        .toBeGreaterThan(0);
+    }
+
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(320);
   });
 
   test('should display the site header', async ({ page }) => {

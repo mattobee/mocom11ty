@@ -11,19 +11,31 @@ layout: layouts/base.njk
     </div>
     <ul class="homepage-projects" role="list">
         <li>
-            <a href="https://eventua11y.com/">
-                <img src="/images/projects/eventua11y.svg" alt="Eventua11y" width="261" height="85">
+            <a href="https://eventua11y.com/" aria-labelledby="eventua11y-logo" aria-describedby="eventua11y-description">
+                <img id="eventua11y-logo" src="/images/projects/eventua11y.svg" alt="Eventua11y" width="261" height="85">
+                <span id="eventua11y-description" class="homepage-projects__description">A calendar of accessibility and inclusive design events</span>
             </a>
         </li>
         <li>
-            <a href="https://slowdown.design/">
-                <img src="/images/projects/slow-down-design.svg" alt="Slow Down Design" width="452" height="334">
+            <a href="https://slowdown.design/" aria-labelledby="slow-down-design-logo" aria-describedby="slow-down-design-description">
+                <img id="slow-down-design-logo" class="homepage-projects__slow-down-logo" src="/images/projects/slow-down-design.svg" alt="Slow Down Design" width="452" height="334">
+                <span id="slow-down-design-description" class="homepage-projects__description">An agent plugin that shows how AI makes design decisions</span>
             </a>
         </li>
         <li>
-            <a href="https://ablebase.org/">
-                <img src="/images/projects/ablebase.svg" alt="Ablebase" width="961" height="164">
+            <a href="https://ablebase.org/" aria-labelledby="ablebase-logo" aria-describedby="ablebase-description">
+                <img id="ablebase-logo" src="/images/projects/ablebase.svg" alt="Ablebase" width="961" height="164">
+                <span id="ablebase-description" class="homepage-projects__description">A platform for managing accessibility across teams</span>
             </a>
         </li>
     </ul>
+    <ul class="homepage-clients" role="list">
+        <li><img src="/images/clients/mastercard.svg" alt="Mastercard" width="999" height="776" loading="lazy"></li>
+        <li><img src="/images/clients/harrods.svg" alt="Harrods" width="248" height="108" loading="lazy"></li>
+        <li><img src="/images/clients/holiday-extras.svg" alt="Holiday Extras" width="230" height="150" loading="lazy"></li>
+        <li><img src="/images/clients/github.svg" alt="GitHub" width="416" height="95" loading="lazy"></li>
+        <li><img src="/images/clients/mckinsey.svg" alt="McKinsey &amp; Company" width="39" height="12" loading="lazy"></li>
+        <li><img src="/images/clients/winsor-newton.svg" alt="Winsor &amp; Newton" width="246" height="228" loading="lazy"></li>
+    </ul>
+    {% include "logo-ink.njk" %}
 </div>

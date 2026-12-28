@@ -2,13 +2,55 @@
 layout: layouts/default.njk
 title: Projects
 ---
-<div class="container readable">
-    <ul role="list" class="projects flow flow-xl">
-        {% for project in collections.project | reverse %}
+{% set projectMarks = {
+    covidny: ["projects/new-york-state.svg", 91, 55],
+    covidpy: ["projects/pennsylvania.svg", 167, 41],
+    gprd: ["projects/cprd.svg", 676, 208],
+    graze: ["projects/graze.svg", 1088, 622],
+    heha: ["clients/holiday-extras.svg#tight", 185, 93],
+    hornby: ["projects/hornby.svg", 252, 66],
+    kidneyintelx: ["projects/kidneyintelx.svg", 212, 102],
+    mastercard: ["clients/mastercard.svg", 999, 776],
+    rcslt: ["projects/rcslt.svg", 300, 52],
+    sofology: ["projects/sofology.svg", 444, 128],
+    toysrus: ["projects/toysrus.svg", 2158, 556],
+    virginmediao2: ["projects/virgin-media-o2.svg", 320, 151],
+    winsorandnewton: ["clients/winsor-newton.svg", 246, 228],
+    workappy: ["projects/workhappy.svg", 1055, 543],
+    wpo: ["projects/wpo.svg", 519, 232],
+    yellowcard: ["projects/mhra.svg", 625, 160]
+} %}
+<div class="container">
+    <ul role="list" class="projects">
+        {% set projects = collections.project | reverse %}
+        {% set split = '' %}
+        {% for project in projects %}
+        {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
+        {% set isLeft = loop.index0 % 2 === 0 %}
+        {% if isLeft %}
+            {% set next = projects[loop.index0 + 1] %}
+            {% if next %}
+                {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
+                {% set split = 'equal' if project.fileSlug === 'covidny' or project.fileSlug === 'covidpy' or preferred === split else preferred %}
+            {% else %}
+                {% set split = '' %}
+            {% endif %}
+        {% endif %}
+        {% set sizeClass = '' %}
+        {% if split === 'equal' %}
+            {% set sizeClass = ' project--half' %}
+        {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
+            {% set sizeClass = ' project--wide' %}
+        {% endif %}
         {% if project.data.casestudy %}
-        <li class="project project--casestudy">
-            <h2 class="project__name">{{ project.data.title }}</h2>
-            <div>
+        <li class="project project--casestudy{{ sizeClass }}">
+            <h2 class="project__name">{{ headline }}</h2>
+            <p class="project__description">{{ project.data.description }}</p>
+            <div class="project__meta">
+                {% if headline !== project.data.title %}
+                <span class="project__label">{{ project.data.title }}</span>
+                {% endif %}
+                <div class="project__client muted">for {{ project.data.client }}</div>
                 {% if project.data.type and project.data.typedesc %}
                 <span class="project__type">
                 {% if project.data.type === 'responsive' %}
@@ -21,15 +63,22 @@ title: Projects
                 {{ project.data.typedesc }}
                 </span>
                 {% endif %}
-                <span class="project__client muted">for {{ project.data.client }}</span>
             </div>
-            <p class="project__description">{{ project.data.description }}</p>
             <a class="project__casestudy" href="/" aria-label="{{ project.data.title }}">Read the case study {% icon "arrow-right" %}</a>
         </li>
         {% else %}
-        <li class="project flow">
-            <h2 class="project__name">{{ project.data.title }}</h2>
-            <div>
+        <li class="project flow{{ sizeClass }}">
+            {% set mark = projectMarks[project.fileSlug] %}
+            {% if mark %}
+                <img class="project__mark" src="/images/{{ mark[0] }}" width="{{ mark[1] }}" height="{{ mark[2] }}" alt="" loading="lazy">
+            {% endif %}
+            <h2 class="project__name">{{ headline }}</h2>
+            <p class="project__description">{{ project.data.description }}</p>
+            <div class="project__meta">
+                {% if headline !== project.data.title %}
+                <span class="project__label">{{ project.data.title }}</span>
+                {% endif %}
+                <div class="project__client muted">for {{ project.data.client }}</div>
                 {% if project.data.type and project.data.typedesc %}
                 <span class="project__type muted">
                     {% if project.data.type === 'responsive' %}
@@ -43,11 +92,10 @@ title: Projects
                     {{ project.data.typedesc }}
                 </span>
                 {% endif %}
-                <span class="project__client muted">for {{ project.data.client }}</span>
             </div>
-            <p class="project__description">{{ project.data.description }}</p>
         </li>
         {% endif %}
         {% endfor %}
     </ul>
+    {% include "logo-ink.njk" %}
 </div>

@@ -3,7 +3,7 @@ title: Graze
 client: Red Ant / Graze
 type: native
 typedesc: Native mobile app
-description: Tasty, wholesome snacks posted to you through your letterbox. After a memorable visit to their delicious development kitchen in London, I helped to get one of the earliest versions of the mobile app into the hands of hungry customers.
+description: I helped launch an early version of the Graze app for customers who order snacks by post.
 date: 2012-12-01
 casestudy: false
 ---

@@ -1,0 +1,102 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('Projects keeps its reading order as the bento grid reflows', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/projects/');
+  await expect(
+    page.getByRole('heading', { name: 'Projects', level: 1 })
+  ).toBeVisible();
+  const projects = page.getByRole('main').getByRole('list');
+  const cards = projects.getByRole('listitem');
+  const titles = projects.getByRole('heading', { level: 2 });
+  const desktopOrder = await titles.allTextContents();
+  expect(desktopOrder[0]).toBe('One app for Virgin Media and O2');
+  expect(desktopOrder.at(-1)).toBe(
+    'Online shops and communities for classic toy brands'
+  );
+  await expect(
+    cards.first().getByText('Virgin Media O2', { exact: true })
+  ).toBeVisible();
+  const footer = cards
+    .first()
+    .locator('.project__description + .project__meta:last-child');
+  await expect(footer).toHaveText(
+    /Virgin Media O2\s+for Nearform \/ Virgin Media O2\s+Native mobile app/
+  );
+
+  const first = await cards.nth(0).boundingBox();
+  const second = await cards.nth(1).boundingBox();
+  expect(first.y).toBe(second.y);
+  expect(first.width).toBeGreaterThan(second.width);
+  expect(first.x).toBeLessThan(second.x);
+
+  const covidCards = cards.filter({ hasText: /COVID Alert (NY|PA)/ });
+  await expect(covidCards).toHaveCount(2);
+  const covidFirst = await covidCards.first().boundingBox();
+  const covidSecond = await covidCards.last().boundingBox();
+  expect(covidFirst.y).toBe(covidSecond.y);
+  expect(covidFirst.width).toBeCloseTo(covidSecond.width);
+  expect(covidFirst.x).toBeCloseTo(first.x);
+  expect(covidSecond.x + covidSecond.width).toBeCloseTo(
+    second.x + second.width
+  );
+
+  const desktopCards = await cards.evaluateAll((items) =>
+    items.map((item) => {
+      const { x, y, width } = item.getBoundingClientRect();
+      const length = item
+        .querySelector('.project__description')
+        .textContent.trim().length;
+      return { x, y, width, length };
+    })
+  );
+  let previousSplit;
+  for (let index = 0; index + 1 < desktopCards.length; index += 2) {
+    const [left, right] = desktopCards.slice(index, index + 2);
+    expect(left.y).toBe(right.y);
+    expect(left.x).toBeLessThan(right.x);
+    const split = Math.sign(Math.round(left.width - right.width));
+    expect(split).not.toBe(previousSplit);
+    if (split !== 0 && left.length !== right.length) {
+      expect(split).toBe(Math.sign(left.length - right.length));
+    }
+    previousSplit = split;
+  }
+
+  const marks = projects.locator('img');
+  await expect(marks).toHaveCount(16);
+  for (const mark of await marks.all()) {
+    await expect(mark).toHaveAttribute('alt', '');
+    await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
+    await expect(mark).toHaveAttribute('width', /^[1-9]\d*$/);
+    await expect(mark).toHaveAttribute('height', /^[1-9]\d*$/);
+    await mark.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => mark.evaluate((img) => img.naturalWidth))
+      .toBeGreaterThan(0);
+    expect(await mark.evaluate((img) => img.nextElementSibling?.tagName)).toBe(
+      'H2'
+    );
+  }
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  expect(await titles.allTextContents()).toEqual(desktopOrder);
+  const positions = await cards.evaluateAll((items) =>
+    items.map((item) => {
+      const { left, top } = item.getBoundingClientRect();
+      return { left, top };
+    })
+  );
+  for (const [index, position] of positions.entries()) {
+    expect(position.left).toBe(positions[0].left);
+    if (index > 0)
+      expect(position.top).toBeGreaterThan(positions[index - 1].top);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320
+  );
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});

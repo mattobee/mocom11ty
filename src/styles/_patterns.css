@@ -46,7 +46,7 @@
     text-wrap: balance;
   }
   @media (min-width: 768px) {
-    margin: var(--space-l) 0;
+    margin-block-start: var(--space-l);
     padding: var(--space-xl);
     &::before {
       background-color: #2a2a2a;
@@ -70,7 +70,7 @@
       width: 6rem;
       height: 70%;
       position: absolute;
-      bottom: -4rem;
+      bottom: calc(-1 * var(--space-xs));
       right: 4rem;
       animation: 2.5s ease-out 0s 1 slideInDown;
     }

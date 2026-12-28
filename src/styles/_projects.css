@@ -1,10 +1,6 @@
-.flow-xs > .homepage-projects {
-  --flow-space: var(--space-l);
-
-  @media (min-width: 768px) {
-    /* Clear the hero decoration that extends below the hero. */
-    --flow-space: var(--space-2xl);
-  }
+.flow-xs > .homepage-projects,
+.flow-xs > .homepage-clients {
+  --flow-space: var(--space-xl);
 }
 
 .homepage-projects {
@@ -12,28 +8,65 @@
   gap: var(--space-s);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 
+  li {
+    display: grid;
+    min-inline-size: 0;
+  }
+
   a {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    place-items: center;
-    min-block-size: 10rem;
-    padding: var(--space-xs);
-    border: 1px solid var(--color-border);
+    grid-template-rows: 1fr auto;
+    padding: 0;
     border-radius: var(--border-radius-l);
     background-color: var(--color-lowlight-bg);
     box-shadow: none;
     color: var(--color-fg);
-    font-weight: 700;
     text-align: center;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-decoration: none;
     overflow-wrap: anywhere;
     transition: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.2s ease-out;
+    }
+  }
+
+  .homepage-projects__description {
+    display: grid;
+    place-items: center;
+    padding: var(--space-l) var(--space-s);
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    background-color: color-mix(in srgb, currentColor 6%, transparent);
+    font-size: var(--step--1);
+    text-wrap: balance;
   }
 
   a:hover {
-    border-color: currentColor;
-    text-decoration-thickness: 0.14em;
+    background-color: var(--nav-hover-bg);
+  }
+
+  @media (prefers-color-scheme: light) {
+    a {
+      background-color: color-mix(
+        in srgb,
+        var(--color-grey-50) 65%,
+        var(--color-grey-200)
+      );
+    }
+
+    a:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-grey-50) 20%,
+        var(--color-grey-200)
+      );
+    }
+
+    .homepage-projects__description {
+      background-color: color-mix(in srgb, currentColor 4%, transparent);
+    }
   }
 
   a:focus-visible {
@@ -42,11 +75,48 @@
   }
 
   img {
-    inline-size: 100%;
+    place-self: center;
+    inline-size: calc(100% - 2 * var(--space-xs));
     max-inline-size: 11rem;
     block-size: 4rem;
+    margin-block: var(--space-xl);
     object-fit: contain;
     color-scheme: light dark;
+  }
+
+  .homepage-projects__slow-down-logo {
+    block-size: 5.25rem;
+  }
+}
+
+.homepage-clients {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--space-s);
+
+  img {
+    inline-size: 100%;
+    max-inline-size: 8rem;
+    block-size: 4rem;
+    margin-inline: auto;
+    object-fit: contain;
+    color-scheme: light dark;
+    font-size: var(--step--1);
+    text-align: center;
+  }
+}
+
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .homepage-projects img,
+  .homepage-clients img,
+  .project__mark {
+    @media (prefers-color-scheme: light) {
+      filter: url(#project-logo-ink);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      opacity: 0.9;
+    }
   }
 }
 
@@ -61,11 +131,71 @@
 }
 
 .projects {
+  display: grid;
+  gap: var(--space-s);
   margin: 0;
-}
 
-.projects > * {
-  --flow-space: var(--space-l);
+  > .project {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--space-m-l);
+    border-radius: var(--border-radius-l);
+    background-color: var(--color-lowlight-bg);
+    overflow-wrap: anywhere;
+  }
+
+  .project__name {
+    margin: 0;
+    font-size: var(--step-2);
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .project__label {
+    display: block;
+    font-weight: 700;
+  }
+
+  .project__description {
+    max-inline-size: 60ch;
+    margin-block-end: 0;
+  }
+
+  .project__meta {
+    margin-block-start: auto;
+    padding-block-start: var(--space-xs);
+    font-size: var(--step--1);
+  }
+
+  .project__mark {
+    inline-size: min(100%, 16rem);
+    block-size: auto;
+    max-block-size: 5rem;
+    margin-block-end: var(--space-xl);
+    object-fit: contain;
+    object-position: left top;
+    color-scheme: light dark;
+  }
+
+  @media (min-width: 52rem) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+
+    > .project {
+      grid-column: span 4;
+    }
+
+    > .project.project--wide {
+      grid-column: span 6;
+    }
+
+    > .project.project--half {
+      grid-column: span 5;
+    }
+
+    > .project:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .project--casestudy {
