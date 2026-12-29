@@ -137,14 +137,15 @@ test.describe('Homepage', () => {
     await expect(clients).toHaveAccessibleName('');
     await expect(clients.getByRole('link')).toHaveCount(0);
     const logos = clients.getByRole('img');
-    await expect(logos).toHaveCount(21);
-    await expect(logos.last()).toHaveAccessibleName('ECA');
-    await expect(logos.last()).toHaveAttribute(
+    await expect(logos).toHaveCount(22);
+    await expect(logos.nth(-2)).toHaveAttribute(
       'src',
       '/images/clients/eca.svg'
     );
-    await expect(logos.last()).toHaveAttribute('width', '480');
-    await expect(logos.last()).toHaveAttribute('height', '216');
+    await expect(logos.last()).toHaveAttribute(
+      'src',
+      '/images/clients/climate-group.svg'
+    );
     await expect(clients).toHaveText('');
 
     const names = [
@@ -169,6 +170,7 @@ test.describe('Homepage', () => {
       'Clinical Practice Research Datalink',
       'Osborne & Little',
       'ECA',
+      'Climate Group',
     ];
     for (const [index, name] of names.entries()) {
       const logo = logos.nth(index);

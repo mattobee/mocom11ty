@@ -38,11 +38,14 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   );
   const virginMedia = cards.nth(2);
   expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
-  expect(desktopOrder.slice(-2)).toEqual([
+  expect(desktopOrder).toHaveLength(22);
+  expect(desktopOrder.slice(-3)).toEqual([
     'Online shops and communities for classic toy brands',
     'Helping electrical contractors find training and support',
+    'Helping organisations find ways to cut emissions',
   ]);
-  const eca = cards.last();
+  const eca = cards.nth(-2);
+  const climate = cards.last();
   await expect(
     eca.getByText(
       'I worked on the website for ECA, the UK trade association for the electrotechnical services industry. It explains what membership offers and how to join.',
@@ -55,7 +58,8 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
       exact: true,
     })
   ).toBeVisible();
-  await expect(eca).toHaveCSS('grid-column', 'span 4');
+  await expect(eca).toHaveCSS('grid-column', 'span 5');
+  await expect(climate).toHaveCSS('grid-column', 'span 5');
   const websiteType = eca.getByText('Website', { exact: true });
   await expect(websiteType).toBeVisible();
   const laptop = websiteType.locator('svg');
@@ -70,6 +74,30 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   expect(await laptop.innerHTML()).toBe(await peerIcon.innerHTML());
   await expect(eca.locator('a, [tabindex]')).toHaveCount(0);
   expect((await page.request.get('/projects/eca/')).status()).toBe(404);
+
+  await expect(climate.locator('.project__description')).toHaveText(
+    'I worked on the website for Climate Group. It shows how businesses and governments can work together to cut emissions.'
+  );
+  await expect(
+    climate.getByText('Climate Group', { exact: true })
+  ).toBeVisible();
+  await expect(
+    climate.getByText('for Climate Group', { exact: true })
+  ).toBeVisible();
+  await expect(climate.locator('img')).toHaveAttribute(
+    'src',
+    '/images/clients/climate-group.svg'
+  );
+  const climateType = climate.getByText('Website', { exact: true });
+  await expect(climateType).toBeVisible();
+  const climateIcon = climateType.locator('svg');
+  await expect(climateIcon).toHaveAttribute('aria-hidden', 'true');
+  await expect(climateIcon).toHaveAttribute('focusable', 'false');
+  expect(await climateIcon.innerHTML()).toBe(await laptop.innerHTML());
+  await expect(climate.locator('a, [tabindex]')).toHaveCount(0);
+  expect((await page.request.get('/projects/climate-group/')).status()).toBe(
+    404
+  );
   await expect(
     virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
@@ -121,7 +149,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   }
 
   const marks = projects.locator('img');
-  await expect(marks).toHaveCount(19);
+  await expect(marks).toHaveCount(20);
   for (const mark of await marks.all()) {
     await expect(mark).toHaveAttribute('alt', '');
     await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
