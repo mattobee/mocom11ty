@@ -244,7 +244,7 @@ for (const colorScheme of ['light', 'dark']) {
           ];
         });
       });
-    expect(results).toHaveLength(7);
+    expect(results).toHaveLength(8);
     for (const { title, text } of results) {
       for (const { label, ratio } of text) {
         expect(ratio, `${title}: ${label}`).toBeGreaterThanOrEqual(4.5);

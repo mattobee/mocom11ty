@@ -169,11 +169,15 @@
 
     > .project--kidneyintelx {
       /* Tints and shades of the cyan and indigo in the KidneyIntelX mark. */
-      background-image: linear-gradient(125deg in oklab, #dff3fa, #e8e7fa);
+      background-image: linear-gradient(125deg in oklab, #e2dafa 35%, #e1eff8);
       --color-muted-fg: #49546c;
 
       @media (prefers-color-scheme: dark) {
-        background-image: linear-gradient(125deg in oklab, #143444, #252744);
+        background-image: linear-gradient(
+          125deg in oklab,
+          #332650 35%,
+          #183346
+        );
         --color-muted-fg: #c4d5e7;
       }
     }
@@ -214,14 +218,14 @@
     }
     > .project--hornby {
       /* Tints and shades of the red and yellow in the Hornby mark. */
-      background-image: linear-gradient(125deg in oklab, #fff4bf 28%, #f8dddd);
+      background-image: linear-gradient(125deg in oklab, #f8d7d9 48%, #fff4bf);
       --color-muted-fg: #614842;
 
       @media (prefers-color-scheme: dark) {
         background-image: linear-gradient(
           125deg in oklab,
-          #393117 28%,
-          #4b2326
+          #4b2326 48%,
+          #393117
         );
         --color-muted-fg: #e8d0bc;
       }
@@ -235,6 +239,16 @@
       @media (prefers-color-scheme: dark) {
         background-image: linear-gradient(125deg in oklab, #173652, #263d25);
         --color-muted-fg: #c6dbdb;
+      }
+    }
+    > .project--yellowcard {
+      /* Tints and shades of the yellow on the MHRA Yellow Card site. */
+      background-image: linear-gradient(125deg in oklab, #fff1ad, #fffae7);
+      --color-muted-fg: #585032;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #423914, #27251d);
+        --color-muted-fg: #dfd6b7;
       }
     }
   }
