@@ -104,10 +104,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   await expect(marks).toHaveCount(19);
   for (const mark of await marks.all()) {
     await expect(mark).toHaveAttribute('alt', '');
-    await expect(mark).toHaveAttribute(
-      'src',
-      /\/(?:[^/]+\.svg(?:#\w+)?|eca\.png)$/
-    );
+    await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
     await expect(mark).toHaveAttribute('width', /^[1-9]\d*$/);
     await expect(mark).toHaveAttribute('height', /^[1-9]\d*$/);
     await mark.scrollIntoViewIfNeeded();

@@ -121,9 +121,8 @@
 }
 
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  /* ECA's solid badge needs its original colours to keep the lettering visible. */
-  .homepage-clients img:not([src$='/eca.png']),
-  .project__mark:not([src$='/eca.png']) {
+  .homepage-clients img,
+  .project__mark {
     filter: url(#project-logo-ink);
   }
 }

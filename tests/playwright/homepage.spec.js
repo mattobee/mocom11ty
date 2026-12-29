@@ -141,7 +141,7 @@ test.describe('Homepage', () => {
     await expect(logos.last()).toHaveAccessibleName('ECA');
     await expect(logos.last()).toHaveAttribute(
       'src',
-      '/images/clients/eca.png'
+      '/images/clients/eca.svg'
     );
     await expect(logos.last()).toHaveAttribute('width', '480');
     await expect(logos.last()).toHaveAttribute('height', '216');
@@ -173,7 +173,7 @@ test.describe('Homepage', () => {
     for (const [index, name] of names.entries()) {
       const logo = logos.nth(index);
       await expect(logo).toHaveAccessibleName(name);
-      await expect(logo).toHaveAttribute('src', /^\/images\/.+\.(svg|png)$/);
+      await expect(logo).toHaveAttribute('src', /^\/images\/.+\.svg$/);
       await logo.scrollIntoViewIfNeeded();
       await expect
         .poll(() => logo.evaluate((img) => img.naturalWidth))
