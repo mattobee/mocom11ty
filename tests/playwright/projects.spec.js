@@ -51,9 +51,23 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   ).toBeVisible();
   await expect(eca.getByText('ECA', { exact: true })).toBeVisible();
   await expect(
-    eca.getByText('for Red Ant / ECA', { exact: true })
+    eca.getByText('for Red Ant / The Electrical Contractors’ Association', {
+      exact: true,
+    })
   ).toBeVisible();
-  await expect(eca.getByText('Website', { exact: true })).toBeVisible();
+  await expect(eca).toHaveCSS('grid-column', 'span 4');
+  const websiteType = eca.getByText('Website', { exact: true });
+  await expect(websiteType).toBeVisible();
+  const laptop = websiteType.locator('svg');
+  await expect(laptop).toHaveAttribute('aria-hidden', 'true');
+  await expect(laptop).toHaveAttribute('focusable', 'false');
+  const yellowCard = cards.filter({
+    has: page.getByText('Yellow Card', { exact: true }),
+  });
+  const peerIcon = yellowCard
+    .getByText('Website', { exact: true })
+    .locator('svg');
+  expect(await laptop.innerHTML()).toBe(await peerIcon.innerHTML());
   await expect(eca.locator('a, [tabindex]')).toHaveCount(0);
   expect((await page.request.get('/projects/eca/')).status()).toBe(404);
   await expect(

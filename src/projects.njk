@@ -28,15 +28,11 @@ compactHeader: true
     <ul role="list" class="projects">
         {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little'], 'eca') %}
         {% set covidProjects = ['covidny', 'covidpy'] %}
-        {% set unpaired = (projects | length) % 2 %}
         {% set split = '' %}
         {% for project in projects %}
         {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
-        {% set isSolo = unpaired and loop.last %}
         {% set isLeft = loop.index0 % 2 === 0 %}
-        {% if isSolo %}
-            {% set split = '' %}
-        {% elif isLeft %}
+        {% if isLeft %}
             {% set next = projects[loop.index0 + 1] %}
             {% if next %}
                 {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
@@ -46,9 +42,7 @@ compactHeader: true
             {% endif %}
         {% endif %}
         {% set sizeClass = '' %}
-        {% if isSolo %}
-            {% set sizeClass = ' project--full' %}
-        {% elif split === 'equal' %}
+        {% if split === 'equal' %}
             {% set sizeClass = ' project--half' %}
         {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
             {% set sizeClass = ' project--wide' %}
