@@ -1,0 +1,25 @@
+name: Accessibility problem
+description: Report something that makes mattobee.com difficult to use.
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. Please don’t include personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe what someone was trying to do and what made it difficult.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      description: If you know the address of the page, paste it here.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and assistive technology
+      description: If known, include the browser and any assistive technology involved, such as a screen reader.
+labels:
+  - accessibility
