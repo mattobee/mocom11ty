@@ -137,10 +137,17 @@ test.describe('Homepage', () => {
     await expect(clients).toHaveAccessibleName('');
     await expect(clients.getByRole('link')).toHaveCount(0);
     const logos = clients.getByRole('img');
-    await expect(logos).toHaveCount(20);
+    await expect(logos).toHaveCount(21);
+    await expect(logos.last()).toHaveAccessibleName('ECA');
+    await expect(logos.last()).toHaveAttribute(
+      'src',
+      '/images/clients/eca.svg'
+    );
+    await expect(logos.last()).toHaveAttribute('width', '480');
+    await expect(logos.last()).toHaveAttribute('height', '216');
     await expect(clients).toHaveText('');
 
-    for (const name of [
+    const names = [
       'Mastercard',
       'Harrods',
       'Holiday Extras',
@@ -161,10 +168,12 @@ test.describe('Homepage', () => {
       'Medicines and Healthcare products Regulatory Agency',
       'Clinical Practice Research Datalink',
       'Osborne & Little',
-    ]) {
-      const logo = clients.getByRole('img', { name, exact: true });
-      await expect(logo).toHaveAttribute('alt', name);
-      await expect(logo).toHaveAttribute('src', /\.svg$/);
+      'ECA',
+    ];
+    for (const [index, name] of names.entries()) {
+      const logo = logos.nth(index);
+      await expect(logo).toHaveAccessibleName(name);
+      await expect(logo).toHaveAttribute('src', /^\/images\/.+\.svg$/);
       await logo.scrollIntoViewIfNeeded();
       await expect
         .poll(() => logo.evaluate((img) => img.naturalWidth))

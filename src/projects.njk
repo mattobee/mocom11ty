@@ -6,6 +6,7 @@ compactHeader: true
 {% set projectMarks = {
     covidny: ["projects/new-york-state.svg", 91, 55],
     covidpy: ["projects/pennsylvania.svg", 167, 41],
+    eca: ["clients/eca.svg", 480, 216],
     gprd: ["projects/cprd.svg", 676, 208],
     graze: ["projects/graze.svg", 2446, 755],
     heha: ["clients/holiday-extras.svg#tight", 185, 93],
@@ -25,18 +26,13 @@ compactHeader: true
 } %}
 <div class="container">
     <ul role="list" class="projects">
-        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little']) %}
+        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little'], 'eca') %}
         {% set covidProjects = ['covidny', 'covidpy'] %}
-        {% set unpaired = (projects | length) % 2 %}
         {% set split = '' %}
         {% for project in projects %}
         {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
-        {% set isSolo = unpaired and loop.index === 3 %}
-        {% set offset = unpaired if loop.index > 3 else 0 %}
-        {% set isLeft = (loop.index0 - offset) % 2 === 0 %}
-        {% if isSolo %}
-            {% set split = '' %}
-        {% elif isLeft %}
+        {% set isLeft = loop.index0 % 2 === 0 %}
+        {% if isLeft %}
             {% set next = projects[loop.index0 + 1] %}
             {% if next %}
                 {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
@@ -46,9 +42,7 @@ compactHeader: true
             {% endif %}
         {% endif %}
         {% set sizeClass = '' %}
-        {% if isSolo %}
-            {% set sizeClass = ' project--full' %}
-        {% elif split === 'equal' %}
+        {% if split === 'equal' %}
             {% set sizeClass = ' project--half' %}
         {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
             {% set sizeClass = ' project--wide' %}
@@ -67,7 +61,7 @@ compactHeader: true
                 <span class="project__label">{{ project.data.title }}</span>
                 {% endif %}
                 <div class="project__client muted">for {{ project.data.client }}</div>
-                {% if project.data.type and project.data.typedesc %}
+                {% if project.data.typedesc %}
                 <span class="project__type muted">
                     {% if project.data.type === 'responsive' %}
                         {% icon "monitor-smartphone" %}

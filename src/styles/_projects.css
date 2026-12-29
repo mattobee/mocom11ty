@@ -208,7 +208,6 @@
       grid-column: span 5;
     }
 
-    > .project.project--full,
     > .project:only-child {
       grid-column: 1 / -1;
     }

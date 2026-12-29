@@ -38,9 +38,38 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   );
   const virginMedia = cards.nth(2);
   expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
-  expect(desktopOrder.at(-1)).toBe(
-    'Online shops and communities for classic toy brands'
-  );
+  expect(desktopOrder.slice(-2)).toEqual([
+    'Online shops and communities for classic toy brands',
+    'Helping electrical contractors find training and support',
+  ]);
+  const eca = cards.last();
+  await expect(
+    eca.getByText(
+      'I worked on the website for ECA, the UK trade association for the electrotechnical services industry. It explains what membership offers and how to join.',
+      { exact: true }
+    )
+  ).toBeVisible();
+  await expect(eca.getByText('ECA', { exact: true })).toBeVisible();
+  await expect(
+    eca.getByText('for Red Ant / The Electrical Contractors’ Association', {
+      exact: true,
+    })
+  ).toBeVisible();
+  await expect(eca).toHaveCSS('grid-column', 'span 4');
+  const websiteType = eca.getByText('Website', { exact: true });
+  await expect(websiteType).toBeVisible();
+  const laptop = websiteType.locator('svg');
+  await expect(laptop).toHaveAttribute('aria-hidden', 'true');
+  await expect(laptop).toHaveAttribute('focusable', 'false');
+  const yellowCard = cards.filter({
+    has: page.getByText('Yellow Card', { exact: true }),
+  });
+  const peerIcon = yellowCard
+    .getByText('Website', { exact: true })
+    .locator('svg');
+  expect(await laptop.innerHTML()).toBe(await peerIcon.innerHTML());
+  await expect(eca.locator('a, [tabindex]')).toHaveCount(0);
+  expect((await page.request.get('/projects/eca/')).status()).toBe(404);
   await expect(
     virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
@@ -92,7 +121,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   }
 
   const marks = projects.locator('img');
-  await expect(marks).toHaveCount(18);
+  await expect(marks).toHaveCount(19);
   for (const mark of await marks.all()) {
     await expect(mark).toHaveAttribute('alt', '');
     await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
