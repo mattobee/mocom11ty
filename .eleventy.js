@@ -34,9 +34,12 @@ export default function (eleventyConfig) {
 
   // Add filters
   markdownFilter(eleventyConfig);
-  eleventyConfig.addFilter('prioritiseProjects', (projects, slugs) => {
+  eleventyConfig.addFilter('prioritiseProjects', (projects, slugs, last) => {
     const ranks = new Map(slugs.map((slug, index) => [slug, index]));
-    const rank = ({ fileSlug }) => ranks.get(fileSlug) ?? slugs.length;
+    const rank = ({ fileSlug }) =>
+      fileSlug === last
+        ? slugs.length + 1
+        : (ranks.get(fileSlug) ?? slugs.length);
     return [...projects].sort((a, b) => rank(a) - rank(b));
   });
 

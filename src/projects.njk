@@ -6,6 +6,7 @@ compactHeader: true
 {% set projectMarks = {
     covidny: ["projects/new-york-state.svg", 91, 55],
     covidpy: ["projects/pennsylvania.svg", 167, 41],
+    eca: ["clients/eca.png", 480, 216],
     gprd: ["projects/cprd.svg", 676, 208],
     graze: ["projects/graze.svg", 2446, 755],
     heha: ["clients/holiday-extras.svg#tight", 185, 93],
@@ -25,15 +26,14 @@ compactHeader: true
 } %}
 <div class="container">
     <ul role="list" class="projects">
-        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little']) %}
+        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little'], 'eca') %}
         {% set covidProjects = ['covidny', 'covidpy'] %}
         {% set unpaired = (projects | length) % 2 %}
         {% set split = '' %}
         {% for project in projects %}
         {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
-        {% set isSolo = unpaired and loop.index === 3 %}
-        {% set offset = unpaired if loop.index > 3 else 0 %}
-        {% set isLeft = (loop.index0 - offset) % 2 === 0 %}
+        {% set isSolo = unpaired and loop.last %}
+        {% set isLeft = loop.index0 % 2 === 0 %}
         {% if isSolo %}
             {% set split = '' %}
         {% elif isLeft %}
@@ -66,8 +66,8 @@ compactHeader: true
                 {% if headline !== project.data.title %}
                 <span class="project__label">{{ project.data.title }}</span>
                 {% endif %}
-                <div class="project__client muted">for {{ project.data.client }}</div>
-                {% if project.data.type and project.data.typedesc %}
+                <div class="project__client muted">for {% if project.data.clientUrl %}<a href="{{ project.data.clientUrl | escape }}">{{ project.data.client }}</a>{% else %}{{ project.data.client }}{% endif %}</div>
+                {% if project.data.typedesc %}
                 <span class="project__type muted">
                     {% if project.data.type === 'responsive' %}
                         {% icon "monitor-smartphone" %}

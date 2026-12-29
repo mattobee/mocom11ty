@@ -38,9 +38,18 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   );
   const virginMedia = cards.nth(2);
   expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
-  expect(desktopOrder.at(-1)).toBe(
-    'Online shops and communities for classic toy brands'
-  );
+  expect(desktopOrder.slice(-2)).toEqual([
+    'Online shops and communities for classic toy brands',
+    'ECA',
+  ]);
+  const eca = cards.last();
+  await expect(eca.getByText('I worked on the ECA website.')).toBeVisible();
+  await expect(eca.getByText('Website', { exact: true })).toBeVisible();
+  await expect(eca.getByRole('link')).toHaveCount(1);
+  await expect(
+    eca.getByRole('link', { name: 'ECA', exact: true })
+  ).toHaveAttribute('href', 'https://www.eca.co.uk/');
+  expect((await page.request.get('/projects/eca/')).status()).toBe(404);
   await expect(
     virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
@@ -92,10 +101,13 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   }
 
   const marks = projects.locator('img');
-  await expect(marks).toHaveCount(18);
+  await expect(marks).toHaveCount(19);
   for (const mark of await marks.all()) {
     await expect(mark).toHaveAttribute('alt', '');
-    await expect(mark).toHaveAttribute('src', /\.svg(?:#\w+)?$/);
+    await expect(mark).toHaveAttribute(
+      'src',
+      /\/(?:[^/]+\.svg(?:#\w+)?|eca\.png)$/
+    );
     await expect(mark).toHaveAttribute('width', /^[1-9]\d*$/);
     await expect(mark).toHaveAttribute('height', /^[1-9]\d*$/);
     await mark.scrollIntoViewIfNeeded();
@@ -150,5 +162,9 @@ test('Projects reflows with enlarged text and skips to main without shifting the
   expect((await masthead.boundingBox()).y).toBe(before.y);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
+  const ecaLink = page.getByRole('link', { name: 'ECA', exact: true });
+  await page.keyboard.press('Tab');
+  await expect(ecaLink).toBeFocused();
+  await expect(ecaLink).toBeInViewport();
   expect(errors).toEqual([]);
 });
