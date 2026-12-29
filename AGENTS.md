@@ -1,6 +1,6 @@
 # Agent Team
 
-Agent team for mattobee.com — an Eleventy personal site with Sanity CMS, deployed on Netlify. The site owner is a Staff Accessibility Designer; WCAG conformance is a first-class requirement.
+Agent team for mattobee.com — an Eleventy personal site deployed on Netlify. The site owner is a Staff Accessibility Designer; WCAG conformance is a first-class requirement.
 
 ## Roster
 

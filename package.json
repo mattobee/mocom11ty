@@ -55,8 +55,5 @@
     "playwright": "^1.53.0",
     "prettier": "^3.10.3",
     "simple-icons": "^16.41.0"
-  },
-  "dependencies": {
-    "@sanity/client": "^7.6.0"
   }
 }
