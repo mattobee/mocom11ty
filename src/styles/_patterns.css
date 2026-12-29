@@ -146,7 +146,7 @@ h1:not(.page-header--child h1) {
     }
 
     h1 {
-      font-size: var(--step-6);
+      --heading-size: var(--step-6);
     }
 
     .content::after {

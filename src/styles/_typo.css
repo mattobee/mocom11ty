@@ -34,12 +34,15 @@ a {
 }
 
 h1 {
+  --heading-size: var(--step-7);
   font-family: 'Space Grotesk Variable', sans-serif;
-  font-size: var(--step-7);
+  /* Reduce by up to 9px at 320px, tapering to the original size at 768px. */
+  font-size: calc(var(--heading-size) - clamp(0px, 15.36px - 2vi, 8.96px));
   letter-spacing: -0.03em;
   text-transform: lowercase;
 
   @media (min-width: 768px) {
+    font-size: var(--heading-size);
     max-width: 80%;
   }
 }
