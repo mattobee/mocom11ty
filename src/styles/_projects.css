@@ -127,6 +127,14 @@
   }
 }
 
+@media (prefers-color-scheme: light) {
+  .page-header:has(+ .container > .projects) {
+    --page-header-color-bg: var(--color-fg);
+    --page-header-color-fg: var(--color-fg-inverse);
+    --page-header-accent-color: var(--color-fg-inverse);
+  }
+}
+
 .project {
   align-items: flex-start;
   display: flex;
@@ -145,6 +153,90 @@
     border-radius: var(--border-radius-l);
     background-color: var(--color-lowlight-bg);
     overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    > .project--vmo2 {
+      /* Tints and shades of the red and blue used on the VMO2 newsroom. */
+      background-image: linear-gradient(125deg in oklab, #fce8e7, #e1eaff);
+      --color-muted-fg: #4b536b;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #351e26, #1a2a4b);
+        --color-muted-fg: #cbd1e7;
+      }
+    }
+
+    > .project--kidneyintelx {
+      /* Tints and shades of the cyan and indigo in the KidneyIntelX mark. */
+      background-image: linear-gradient(125deg in oklab, #dff3fa, #e8e7fa);
+      --color-muted-fg: #49546c;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #143444, #252744);
+        --color-muted-fg: #c4d5e7;
+      }
+    }
+    > .project--holiday-extras {
+      /* Tints and shades of the purple and yellow in the Holiday Extras brand package. */
+      background-image: linear-gradient(125deg in oklab, #eaddf8 42%, #fff4c9);
+      --color-muted-fg: #514466;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(
+          125deg in oklab,
+          #362053 42%,
+          #353016
+        );
+        --color-muted-fg: #ddd2e8;
+      }
+    }
+
+    > .project--rcslt {
+      /* Blue from the RCSLT mark and navy from its website stylesheet. */
+      background-image: linear-gradient(125deg in oklab, #d8efff, #eef3f8);
+      --color-muted-fg: #42566e;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #15374d, #1e2133);
+        --color-muted-fg: #c6d8eb;
+      }
+    }
+    > .project--mastercard {
+      /* Tints and shades of the red and orange in the Mastercard symbol. */
+      background-image: linear-gradient(125deg in oklab, #fce2e5, #ffedce);
+      --color-muted-fg: #63464a;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #421e28, #422e19);
+        --color-muted-fg: #e5cec1;
+      }
+    }
+    > .project--hornby {
+      /* Tints and shades of the red and yellow in the Hornby mark. */
+      background-image: linear-gradient(125deg in oklab, #fff4bf 28%, #f8dddd);
+      --color-muted-fg: #614842;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(
+          125deg in oklab,
+          #393117 28%,
+          #4b2326
+        );
+        --color-muted-fg: #e8d0bc;
+      }
+    }
+
+    > .project--toysrus {
+      /* Tints and shades of the blue and green in the Toys R Us mark. */
+      background-image: linear-gradient(125deg in oklab, #deefff, #e8f5d9);
+      --color-muted-fg: #40586a;
+
+      @media (prefers-color-scheme: dark) {
+        background-image: linear-gradient(125deg in oklab, #173652, #263d25);
+        --color-muted-fg: #c6dbdb;
+      }
+    }
   }
 
   .project__name {
