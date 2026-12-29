@@ -39,8 +39,9 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   const virginMedia = cards.nth(2);
   expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
   expect(desktopOrder).toHaveLength(22);
-  expect(desktopOrder.slice(-3)).toEqual([
+  expect(desktopOrder.slice(-4)).toEqual([
     'Online shops and communities for classic toy brands',
+    'Making UK patient records searchable for research',
     'Helping electrical contractors find training and support',
     'Helping organisations find ways to cut emissions',
   ]);
