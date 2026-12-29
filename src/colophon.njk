@@ -13,9 +13,9 @@ summary: How I built this site
     <p>The <a href="/accessibility/">accessibility statement</a> explains how to report a problem, ask for help and find out what I’ve checked.</p>
     <h2>Content management</h2>
     <p>This site is fully static, meaning there are no database calls when a page loads. Instead, every page is pre-built and served as a simple HTML file using <a href="https://www.11ty.dev/">Eleventy</a>, a brilliantly simple static site generator that supports multiple template languages. I'm using <a href="https://mozilla.github.io/nunjucks/">Nunjucks</a>.</p> 
-    <p>Content is managed through Sanity's <a href="https://www.sanity.io/content-lake">Content Lake</a> and edited in <a href="https://www.sanity.io/studio">Sanity Studio</a>. Eleventy’s built-in support for data files makes it easy to pull in data from various sources, including APIs.</p>
+    <p>I edit the site’s content in this repository. Pages are written in Nunjucks, project entries in Markdown, and some shared data in JSON.</p>
     <h2>Hosting and deployment</h2>
-    <p>The site is hosted on <a href="https://www.netlify.com/">Netlify</a>, which is configured to rebuild and deploy automatically whenever a commit is pushed to the main branch in GitHub. Changes to content in Sanity will also trigger a rebuild, by Sanity calling a <a href="https://docs.netlify.com/configure-builds/build-hooks/">Netlify build hook</a>.</p>
+    <p>The site is hosted on <a href="https://www.netlify.com/">Netlify</a>, which is configured to rebuild and deploy automatically whenever a commit is pushed to the main branch in GitHub.</p>
     <h2>Analytics</h2>
     <p>I use <a href="https://usefathom.com/ref/VZYIPT">Fathom</a>, which is a privacy-first analytics tool. It gives me just enough information to understand how many visitors I'm getting and where they come from, without tracking individual users or relying on cookies.</p>
 </p>
