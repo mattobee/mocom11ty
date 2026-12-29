@@ -4,6 +4,7 @@ title: Projects
 compactHeader: true
 ---
 {% set projectMarks = {
+    "climate-group": ["clients/climate-group.svg", 186, 197],
     covidny: ["projects/new-york-state.svg", 91, 55],
     covidpy: ["projects/pennsylvania.svg", 167, 41],
     eca: ["clients/eca.svg", 480, 216],
@@ -26,7 +27,7 @@ compactHeader: true
 } %}
 <div class="container">
     <ul role="list" class="projects">
-        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little'], 'eca') %}
+        {% set projects = collections.project | reverse | prioritiseProjects(['kidneyintelx', 'myimo', 'virginmediao2', 'osborne-and-little'], ['eca', 'climate-group']) %}
         {% set covidProjects = ['covidny', 'covidpy'] %}
         {% set split = '' %}
         {% for project in projects %}

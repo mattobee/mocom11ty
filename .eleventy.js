@@ -34,12 +34,11 @@ export default function (eleventyConfig) {
 
   // Add filters
   markdownFilter(eleventyConfig);
-  eleventyConfig.addFilter('prioritiseProjects', (projects, slugs, last) => {
-    const ranks = new Map(slugs.map((slug, index) => [slug, index]));
-    const rank = ({ fileSlug }) =>
-      fileSlug === last
-        ? slugs.length + 1
-        : (ranks.get(fileSlug) ?? slugs.length);
+  eleventyConfig.addFilter('prioritiseProjects', (projects, first, last) => {
+    const ranks = new Map(
+      [...first, null, ...last].map((slug, index) => [slug, index])
+    );
+    const rank = ({ fileSlug }) => ranks.get(fileSlug) ?? first.length;
     return [...projects].sort((a, b) => rank(a) - rank(b));
   });
 
