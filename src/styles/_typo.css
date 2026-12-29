@@ -38,6 +38,10 @@ h1 {
   font-size: var(--step-7);
   letter-spacing: -0.03em;
   text-transform: lowercase;
+
+  @media (min-width: 768px) {
+    max-width: 80%;
+  }
 }
 
 h2 {
