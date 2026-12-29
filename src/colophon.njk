@@ -10,8 +10,7 @@ summary: How I built this site
     <h2>Colour</h2>
     <p>There are two colour themes, the default light mode and a dark mode that is activated by the user's system preferences (using the <code>prefers-color-scheme</code> media query). I am planning to add a manual in-page toggle at some point.
     <h2>Accessibility</h2>
-    <p>I intend every page of this site to conform to WCAG 2.2 at Level AA. If you notice any defects or experience any difficulty in using it, please let me know and I'll do my best to fix it.</p>
-    <p>Netlify's <a href="https://www.netlify.com/integrations/community-built/netlify-plugin-a11y-build-plugin/">a11y plugin</a> runs some automated checks using <a href="https://github.com/pa11y/pa11y">Pa11y</a> and <a href="https://github.com/dequelabs/axe-core">axe-core</a> whenever the site is built. It fails the build and blocks deployment if any issues are found. I am however conscious that automated testing on its own is not sufficient.</p>
+    <p>The <a href="/accessibility/">accessibility statement</a> explains how to report a problem, ask for help and find out what I’ve checked.</p>
     <h2>Content management</h2>
     <p>This site is fully static, meaning there are no database calls when a page loads. Instead, every page is pre-built and served as a simple HTML file using <a href="https://www.11ty.dev/">Eleventy</a>, a brilliantly simple static site generator that supports multiple template languages. I'm using <a href="https://mozilla.github.io/nunjucks/">Nunjucks</a>.</p> 
     <p>Content is managed through Sanity's <a href="https://www.sanity.io/content-lake">Content Lake</a> and edited in <a href="https://www.sanity.io/studio">Sanity Studio</a>. Eleventy’s built-in support for data files makes it easy to pull in data from various sources, including APIs.</p>
