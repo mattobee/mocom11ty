@@ -136,6 +136,13 @@ h1:not(.page-header--child h1) {
     animation-name: animate-sausage;
     animation-fill-mode: backwards;
     animation-timing-function: ease-out;
+
+    @media (width < 768px) {
+      /* Keep the accent in proportion with the smaller headings. */
+      --accent-trim: clamp(0px, 3.84px - 0.5vi, 2.24px);
+      height: calc(var(--space-xs) - var(--accent-trim));
+      width: min(100%, calc(var(--space-3xl) - 8 * var(--accent-trim)));
+    }
   }
 }
 
@@ -146,7 +153,7 @@ h1:not(.page-header--child h1) {
     }
 
     h1 {
-      font-size: var(--step-6);
+      --heading-size: var(--step-6);
     }
 
     .content::after {
