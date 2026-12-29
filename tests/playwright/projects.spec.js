@@ -82,7 +82,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     climate.getByText('Climate Group', { exact: true })
   ).toBeVisible();
   await expect(
-    climate.getByText('for Climate Group', { exact: true })
+    climate.getByText('for Red Ant / Climate Group', { exact: true })
   ).toBeVisible();
   await expect(climate.locator('img')).toHaveAttribute(
     'src',
