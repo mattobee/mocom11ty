@@ -7,8 +7,8 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What got in your way?
-      description: Tell me what you were trying to do and what made it difficult.
+      label: What happened?
+      description: Describe what someone was trying to do and what made it difficult.
     validations:
       required: true
   - type: input
@@ -20,6 +20,6 @@ body:
     id: environment
     attributes:
       label: Browser and assistive technology
-      description: If you know, tell me which browser you were using and any assistive technology, like a screen reader.
+      description: If known, include the browser and any assistive technology involved, such as a screen reader.
 labels:
   - accessibility
