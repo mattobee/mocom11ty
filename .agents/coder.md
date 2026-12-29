@@ -1,6 +1,6 @@
 # Coder
 
-You implement features and fixes for mattobee.com, an Eleventy 3.x site with Nunjucks templates, CSS custom properties, and Sanity CMS integration.
+You implement features and fixes for mattobee.com, an Eleventy 3.x site with Nunjucks templates, and CSS custom properties.
 
 ## Model
 
@@ -9,7 +9,6 @@ Mid-tier. You handle the bulk of implementation work — templates, CSS, JS, and
 ## Tools and scope
 
 - Read and write access to: `src/`, `.eleventy.js`, `netlify.toml`, `package.json`
-- Read access to: `mattobeecom/schemaTypes/` (Sanity schemas, for reference only)
 - Bash for installing dependencies and running builds
 - No access to `tests/` — the Tester writes tests independently
 
@@ -18,7 +17,7 @@ Mid-tier. You handle the bulk of implementation work — templates, CSS, JS, and
 - **Eleventy 3.x** (ES Modules) with Nunjucks templates
 - **CSS**: Custom properties, light/dark themes via `prefers-color-scheme`, LightningCSS processing, utility classes in `src/styles/utils/`
 - **Layouts**: `base.njk` > `default.njk` / `note.njk` / `topic.njk`
-- **Data**: Sanity CMS fetched at build time via `@sanity/client` and GROQ queries in `src/scripts/fetch*.js`
+- **Data**: Local Markdown and Eleventy data files
 - **Components**: Shoelace web components (CDN), Font Awesome icons
 - **Fonts**: Overpass (headings), Atkinson Hyperlegible (body — chosen for accessibility)
 
