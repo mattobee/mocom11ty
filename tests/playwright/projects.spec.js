@@ -185,6 +185,82 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+for (const colorScheme of ['light', 'dark']) {
+  test(`Project gradients keep text readable in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/projects/');
+    const results = await page
+      .locator('.projects > .project')
+      .evaluateAll((cards) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const linear = (channel) => {
+          const value = channel / 255;
+          return value <= 0.04045
+            ? value / 12.92
+            : ((value + 0.055) / 1.055) ** 2.4;
+        };
+        const luminance = (color) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+          return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        };
+        return cards.flatMap((card) => {
+          const gradient = getComputedStyle(card).backgroundImage;
+          if (gradient === 'none') return [];
+          const stops = gradient.match(/rgb\([^)]*\)/g);
+          if (!gradient.includes('in oklab') || stops?.length !== 2) {
+            throw new Error(`Unexpected gradient: ${gradient}`);
+          }
+          const backgrounds = Array.from({ length: 101 }, (_, weight) =>
+            luminance(
+              `color-mix(in oklab, ${stops[0]} ${weight}%, ${stops[1]})`
+            )
+          );
+          return [
+            {
+              title: card.querySelector('h2').textContent,
+              text: Array.from(
+                card.querySelectorAll(
+                  'h2, p, .project__label, .project__client, .project__type'
+                ),
+                (element) => {
+                  const fg = luminance(getComputedStyle(element).color);
+                  const ratio = Math.min(
+                    ...backgrounds.map(
+                      (bg) =>
+                        (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+                    )
+                  );
+                  return { label: element.textContent.trim(), ratio };
+                }
+              ),
+            },
+          ];
+        });
+      });
+    expect(results).toHaveLength(7);
+    for (const { title, text } of results) {
+      for (const { label, ratio } of text) {
+        expect(ratio, `${title}: ${label}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+}
+
+test('Projects keeps the page title dark when printing', async ({ page }) => {
+  await page.emulateMedia({ media: 'print', colorScheme: 'light' });
+  await page.goto('/projects/');
+  await expect(
+    page.getByRole('heading', { name: 'Projects', level: 1 })
+  ).toHaveCSS('color', 'rgb(35, 41, 46)');
+});
+
 test('Projects reflows with enlarged text and skips to main without shifting the masthead', async ({
   page,
 }) => {

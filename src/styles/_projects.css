@@ -127,7 +127,7 @@
   }
 }
 
-@media (prefers-color-scheme: light) {
+@media screen and (prefers-color-scheme: light) {
   .page-header:has(+ .container > .projects) {
     --page-header-color-bg: var(--color-fg);
     --page-header-color-fg: var(--color-fg-inverse);
@@ -156,7 +156,7 @@
   }
 
   @media (forced-colors: none) and (prefers-contrast: no-preference) {
-    > .project--vmo2 {
+    > .project--virginmediao2 {
       /* Tints and shades of the red and blue used on the VMO2 newsroom. */
       background-image: linear-gradient(125deg in oklab, #fce8e7, #e1eaff);
       --color-muted-fg: #4b536b;
@@ -177,7 +177,7 @@
         --color-muted-fg: #c4d5e7;
       }
     }
-    > .project--holiday-extras {
+    > .project--heha {
       /* Tints and shades of the purple and yellow in the Holiday Extras brand package. */
       background-image: linear-gradient(125deg in oklab, #eaddf8 42%, #fff4c9);
       --color-muted-fg: #514466;

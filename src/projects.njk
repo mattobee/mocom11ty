@@ -48,7 +48,7 @@ compactHeader: true
         {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
             {% set sizeClass = ' project--wide' %}
         {% endif %}
-        <li class="project{{ sizeClass }}{% if project.fileSlug === 'kidneyintelx' %} project--kidneyintelx{% elif project.fileSlug === 'virginmediao2' %} project--vmo2{% elif project.fileSlug === 'heha' %} project--holiday-extras{% elif project.fileSlug === 'rcslt' %} project--rcslt{% elif project.fileSlug === 'mastercard' %} project--mastercard{% elif project.fileSlug === 'hornby' %} project--hornby{% elif project.fileSlug === 'toysrus' %} project--toysrus{% endif %}">
+        <li class="project{{ sizeClass }} project--{{ project.fileSlug }}">
             {% set mark = projectMarks[project.fileSlug] %}
             {% if mark %}
                 <img class="project__mark" src="/images/{{ mark[0] }}" width="{{ mark[1] }}" height="{{ mark[2] }}" alt="" loading="lazy">
