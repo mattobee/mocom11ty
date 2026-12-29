@@ -125,11 +125,7 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
       return { x, y, width, length, isCovid };
     })
   );
-  const rows = new Map();
-  for (const card of desktopCards) {
-    if (!rows.has(card.y)) rows.set(card.y, []);
-    rows.get(card.y).push(card);
-  }
+  const rows = Map.groupBy(desktopCards, (card) => card.y);
 
   let previousSplit;
   for (const row of rows.values()) {

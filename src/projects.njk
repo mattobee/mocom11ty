@@ -32,13 +32,13 @@ compactHeader: true
         {% set split = '' %}
         {% for project in projects %}
         {% set headline = projectHeadlines[project.fileSlug] or project.data.title %}
-        {% set isLeft = loop.index0 % 2 === 0 %}
-        {% if isLeft %}
-            {% set next = projects[loop.index0 + 1] %}
-            {% if next %}
-                {% set preferred = 'left' if (project.data.description | length) >= (next.data.description | length) else 'right' %}
-                {% set closingPair = project.fileSlug === 'eca' and next.fileSlug === 'climate-group' %}
-                {% set split = 'equal' if project.fileSlug in covidProjects or next.fileSlug in covidProjects or closingPair or preferred === split else preferred %}
+        {% set side = 'left' if loop.index0 % 2 === 0 else 'right' %}
+        {% if side === 'left' %}
+            {% set partner = projects[loop.index0 + 1] %}
+            {% if partner %}
+                {% set preferredSide = 'left' if (project.data.description | length) >= (partner.data.description | length) else 'right' %}
+                {% set closingPair = project.fileSlug === 'eca' and partner.fileSlug === 'climate-group' %}
+                {% set split = 'equal' if project.fileSlug in covidProjects or partner.fileSlug in covidProjects or closingPair or preferredSide === split else preferredSide %}
             {% else %}
                 {% set split = '' %}
             {% endif %}
@@ -46,7 +46,7 @@ compactHeader: true
         {% set sizeClass = '' %}
         {% if split === 'equal' %}
             {% set sizeClass = ' project--half' %}
-        {% elif (isLeft and split === 'left') or (not isLeft and split === 'right') %}
+        {% elif split === side %}
             {% set sizeClass = ' project--wide' %}
         {% endif %}
         <li class="project{{ sizeClass }} project--{{ project.fileSlug }}">
