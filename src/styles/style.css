@@ -19,8 +19,11 @@
 @import url('_utilities.css');
 
 :root {
-  scroll-behavior: smooth;
   scroll-snap-type: y;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 dl {
