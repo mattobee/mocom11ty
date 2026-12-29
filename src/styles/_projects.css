@@ -180,6 +180,10 @@
     color-scheme: light dark;
   }
 
+  .project__mark[src$='/mhra.svg'] {
+    inline-size: min(100%, 19rem);
+  }
+
   .project__mark[src$='/osborne-and-little.svg'] {
     max-inline-size: 8rem;
   }
