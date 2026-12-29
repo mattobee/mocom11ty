@@ -1,9 +1,8 @@
 ---
 title: ECA
-client: ECA
-clientUrl: https://www.eca.co.uk/
+client: Red Ant / ECA
 typedesc: Website
-description: I worked on the ECA website.
+description: I worked on the website for ECA, the UK trade association for the electrotechnical services industry. It explains what membership offers and how to join.
 casestudy: false
 permalink: false
 ---

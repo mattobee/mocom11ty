@@ -66,7 +66,7 @@ compactHeader: true
                 {% if headline !== project.data.title %}
                 <span class="project__label">{{ project.data.title }}</span>
                 {% endif %}
-                <div class="project__client muted">for {% if project.data.clientUrl %}<a href="{{ project.data.clientUrl | escape }}">{{ project.data.client }}</a>{% else %}{{ project.data.client }}{% endif %}</div>
+                <div class="project__client muted">for {{ project.data.client }}</div>
                 {% if project.data.typedesc %}
                 <span class="project__type muted">
                     {% if project.data.type === 'responsive' %}

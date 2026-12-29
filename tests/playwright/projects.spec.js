@@ -40,15 +40,21 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
   expect(desktopOrder[2]).toBe('One app for Virgin Media and O2');
   expect(desktopOrder.slice(-2)).toEqual([
     'Online shops and communities for classic toy brands',
-    'ECA',
+    'Helping electrical contractors find training and support',
   ]);
   const eca = cards.last();
-  await expect(eca.getByText('I worked on the ECA website.')).toBeVisible();
-  await expect(eca.getByText('Website', { exact: true })).toBeVisible();
-  await expect(eca.getByRole('link')).toHaveCount(1);
   await expect(
-    eca.getByRole('link', { name: 'ECA', exact: true })
-  ).toHaveAttribute('href', 'https://www.eca.co.uk/');
+    eca.getByText(
+      'I worked on the website for ECA, the UK trade association for the electrotechnical services industry. It explains what membership offers and how to join.',
+      { exact: true }
+    )
+  ).toBeVisible();
+  await expect(eca.getByText('ECA', { exact: true })).toBeVisible();
+  await expect(
+    eca.getByText('for Red Ant / ECA', { exact: true })
+  ).toBeVisible();
+  await expect(eca.getByText('Website', { exact: true })).toBeVisible();
+  await expect(eca.locator('a, [tabindex]')).toHaveCount(0);
   expect((await page.request.get('/projects/eca/')).status()).toBe(404);
   await expect(
     virginMedia.getByText('Virgin Media O2', { exact: true })
@@ -159,9 +165,5 @@ test('Projects reflows with enlarged text and skips to main without shifting the
   expect((await masthead.boundingBox()).y).toBe(before.y);
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
-  const ecaLink = page.getByRole('link', { name: 'ECA', exact: true });
-  await page.keyboard.press('Tab');
-  await expect(ecaLink).toBeFocused();
-  await expect(ecaLink).toBeInViewport();
   expect(errors).toEqual([]);
 });
