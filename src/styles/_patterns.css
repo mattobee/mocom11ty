@@ -141,7 +141,8 @@ h2#a11y-webring-club {
     @media (width < 768px) {
       /* Keep the accent in proportion with the smaller headings. */
       --accent-trim: clamp(0px, 3.84px - 0.5vi, 2.24px);
-      height: calc(var(--space-xs) - var(--accent-trim));
+      /* Approximate a straight stem at the matching heading type step. */
+      height: calc(var(--step-7) / 8);
       width: min(100%, calc(var(--space-3xl) - 8 * var(--accent-trim)));
     }
   }
@@ -158,6 +159,7 @@ h2#a11y-webring-club {
     }
 
     .content::after {
+      height: calc(var(--step-6) / 8);
       margin-block-start: var(--space-s);
     }
 
