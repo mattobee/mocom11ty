@@ -39,6 +39,16 @@ An article that was updated.
             created: '2024-02-27',
           }
         );
+        eleventyConfig.addTemplate(
+          '__article-timestamp-regression__same-day.md',
+          'An article edited on the day it was created.',
+          {
+            layout: 'layouts/article.njk',
+            title: 'Same-day edit regression',
+            created: '2024-02-29',
+            updated: '2024-02-29',
+          }
+        );
       },
     }
   );
@@ -50,7 +60,10 @@ An article that was updated.
   );
   const urls = [...pages.keys()];
   const creationUrl = urls.find((url) => url.endsWith('created/'));
-  const articleUrl = urls.find((url) => url !== creationUrl);
+  const sameDayUrl = urls.find((url) => url.endsWith('same-day/'));
+  const articleUrl = urls.find(
+    (url) => url !== creationUrl && url !== sameDayUrl
+  );
   const routeArticle = (context) =>
     context.route('**/*', (route) => {
       const url = route.request().url();
@@ -118,6 +131,13 @@ An article that was updated.
         .getByText('Created 27 February 2024, never edited', {
           exact: true,
         })
+    ).toBeVisible();
+
+    await fallbackPage.goto(sameDayUrl);
+    await expect(
+      fallbackPage.getByRole('main').getByText('Updated 29 February 2024', {
+        exact: true,
+      })
     ).toBeVisible();
   } finally {
     await noScript.close();

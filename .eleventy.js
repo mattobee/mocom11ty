@@ -55,7 +55,7 @@ export default function (eleventyConfig) {
     const createdDate = parseArticleDate(created);
     const updatedDate = parseArticleDate(updated);
     const showUpdated =
-      updatedDate && (!createdDate || updatedDate > createdDate);
+      updatedDate && (!createdDate || updatedDate >= createdDate);
     const date = showUpdated ? updatedDate : createdDate;
     if (!date) return null;
     return {
