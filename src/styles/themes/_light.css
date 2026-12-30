@@ -20,6 +20,15 @@
   --body-color-fg: var(--color-fg);
   --color-link: var(--color-grey);
 
+  /* Keep the resting underline just above 3:1 on each surface. */
+  :where(main, footer) {
+    --link-underline-color: #8e939e;
+  }
+
+  :where(.a11y-webring-club) {
+    --link-underline-color: #868c97;
+  }
+
   /* Masthead */
   --masthead-color-bg: var(--color-bg);
   --masthead-color-fg: var(--color-fg);

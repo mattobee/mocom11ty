@@ -22,6 +22,14 @@
     --color-link: inherit;
     --color-undecorated-link-hover: var(--color-primary);
 
+    :where(main, .a11y-webring-club) {
+      --link-underline-color: #5e6873;
+    }
+
+    footer {
+      --link-underline-color: #5b646f;
+    }
+
     /* Masthead */
     --masthead-color-bg: var(--color-bg);
     --masthead-color-fg: var(--color-fg);
