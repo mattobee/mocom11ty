@@ -11,8 +11,9 @@ test('the home link works while the logo draws and does not replay', async ({
       ? 'Alt+Tab'
       : 'Tab';
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  const stylesheetRoute = '**/styles/style.css';
   // Freeze the first frame even when the page takes longer to load than the draw.
-  await page.route('**/styles/style.css', async (route) => {
+  await page.route(stylesheetRoute, async (route) => {
     const response = await route.fetch();
     const body = `${await response.text()} #masthead * { animation-play-state: paused !important }`;
     await route.fulfill({ response, body });
@@ -48,7 +49,7 @@ test('the home link works while the logo draws and does not replay', async ({
   expect(
     await logo.evaluate((svg) => svg.getAnimations({ subtree: true }).length)
   ).toBe(0);
-  await page.unroute('**/styles/style.css');
+  await page.unroute(stylesheetRoute);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/');
 });

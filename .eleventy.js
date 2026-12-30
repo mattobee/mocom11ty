@@ -16,9 +16,8 @@ function parseArticleDate(value) {
   )
     return null;
   const date = new Date(value);
-  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value
-    ? date
-    : null;
+  if (!Number.isFinite(date.getTime())) return null;
+  return date.toISOString().slice(0, 10) === value ? date : null;
 }
 
 export default function (eleventyConfig) {
@@ -53,14 +52,15 @@ export default function (eleventyConfig) {
   // Add filters
   markdownFilter(eleventyConfig);
   eleventyConfig.addFilter('articleTimestamp', (created, updated) => {
-    const creation = parseArticleDate(created);
-    const revision = parseArticleDate(updated);
-    const showRevision = revision && (!creation || revision > creation);
-    const date = showRevision ? revision : creation;
+    const createdDate = parseArticleDate(created);
+    const updatedDate = parseArticleDate(updated);
+    const showUpdated =
+      updatedDate && (!createdDate || updatedDate > createdDate);
+    const date = showUpdated ? updatedDate : createdDate;
     if (!date) return null;
     return {
-      label: showRevision ? 'Updated' : 'Created',
-      iso: date.toISOString().slice(0, 10),
+      label: showUpdated ? 'Updated' : 'Created',
+      iso: showUpdated ? updated : created,
       text: articleDateFormat.format(date),
     };
   });

@@ -1,5 +1,5 @@
-{% set headingTags = { h1: 'h1', h2: 'h2', h3: 'h3', h4: 'h4', h5: 'h5', h6: 'h6' } %}
-{% set headingTag = headingTags[sectionHeadingLevel] if sectionHeadingLevel in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] else 'h2' %}
+{% set headingTags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] %}
+{% set headingTag = sectionHeadingLevel if sectionHeadingLevel in headingTags else 'h2' %}
 <hgroup class="section-heading">
     <{{ headingTag }}>{{ sectionHeading | escape }}</{{ headingTag }}>
     <p class="large muted">{{ sectionSubtitle | escape }}</p>

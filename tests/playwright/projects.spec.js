@@ -59,23 +59,6 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
       exact: true,
     })
   ).toBeVisible();
-  await expect(eca).toHaveCSS('grid-column', 'span 5');
-  await expect(climate).toHaveCSS('grid-column', 'span 5');
-  const websiteType = eca.getByText('Website', { exact: true });
-  await expect(websiteType).toBeVisible();
-  const laptop = websiteType.locator('svg');
-  await expect(laptop).toHaveAttribute('aria-hidden', 'true');
-  await expect(laptop).toHaveAttribute('focusable', 'false');
-  const yellowCard = cards.filter({
-    has: page.getByText('Yellow Card', { exact: true }),
-  });
-  const peerIcon = yellowCard
-    .getByText('Website', { exact: true })
-    .locator('svg');
-  expect(await laptop.innerHTML()).toBe(await peerIcon.innerHTML());
-  await expect(eca.locator('a, [tabindex]')).toHaveCount(0);
-  expect((await page.request.get('/projects/eca/')).status()).toBe(404);
-
   await expect(climate.locator('.project__description')).toHaveText(
     'I worked on the website for Climate Group. It shows how businesses and governments can work together to cut emissions.'
   );
@@ -89,16 +72,26 @@ test('Projects keeps its reading order as the bento grid reflows', async ({
     'src',
     '/images/clients/climate-group.svg'
   );
-  const climateType = climate.getByText('Website', { exact: true });
-  await expect(climateType).toBeVisible();
-  const climateIcon = climateType.locator('svg');
-  await expect(climateIcon).toHaveAttribute('aria-hidden', 'true');
-  await expect(climateIcon).toHaveAttribute('focusable', 'false');
-  expect(await climateIcon.innerHTML()).toBe(await laptop.innerHTML());
-  await expect(climate.locator('a, [tabindex]')).toHaveCount(0);
-  expect((await page.request.get('/projects/climate-group/')).status()).toBe(
-    404
-  );
+  const yellowCard = cards.filter({
+    has: page.getByText('Yellow Card', { exact: true }),
+  });
+  const peerIcon = yellowCard
+    .getByText('Website', { exact: true })
+    .locator('svg');
+  for (const [card, slug] of [
+    [eca, 'eca'],
+    [climate, 'climate-group'],
+  ]) {
+    await expect(card).toHaveCSS('grid-column', 'span 5');
+    const websiteType = card.getByText('Website', { exact: true });
+    await expect(websiteType).toBeVisible();
+    const icon = websiteType.locator('svg');
+    await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    await expect(icon).toHaveAttribute('focusable', 'false');
+    expect(await icon.innerHTML()).toBe(await peerIcon.innerHTML());
+    await expect(card.locator('a, [tabindex]')).toHaveCount(0);
+    expect((await page.request.get(`/projects/${slug}/`)).status()).toBe(404);
+  }
   await expect(
     virginMedia.getByText('Virgin Media O2', { exact: true })
   ).toBeVisible();
