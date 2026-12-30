@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-for (const width of [320, 701, 1280]) {
+for (const [width, skillsStacked, qualificationsStacked] of [
+  [320, false, true],
+  [701, true, true],
+  [899, true, true],
+  [900, true, false],
+  [1280, false, false],
+]) {
   test(`About description rows adapt to list width at ${width} CSS pixels`, async ({
     page,
   }) => {
@@ -10,9 +16,12 @@ for (const width of [320, 701, 1280]) {
 
     const lists = page.locator('main dl');
     await expect(lists).toHaveCount(4);
+    await expect(page.locator('#skills dl')).toHaveCount(3);
     for (const list of await lists.all()) {
-      const stacked =
-        width === 701 && (await list.locator('small').count()) === 0;
+      const isSkillsList = await list.evaluate(
+        (element) => !!element.closest('#skills')
+      );
+      const stacked = isSkillsList ? skillsStacked : qualificationsStacked;
       for (const row of await list.locator(':scope > div').all()) {
         const term = await row.locator('dt').boundingBox();
         const definition = await row.locator('dd').boundingBox();
@@ -23,6 +32,7 @@ for (const width of [320, 701, 1280]) {
           expect(definition.y).toBeCloseTo(term.y);
           expect(definition.x).toBeGreaterThan(term.x + term.width);
         }
+        expect(term.x + term.width).toBeLessThanOrEqual(width);
         expect(definition.x + definition.width).toBeLessThanOrEqual(width);
       }
     }
