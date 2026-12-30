@@ -39,6 +39,8 @@ All changes must pass these deterministic checks before completion:
 
 Do not rely on LLM self-evaluation as the primary quality gate.
 
+Small, low-risk changes such as exact copy edits can go straight to `main` only when the owner asks. Run the applicable checks, sign the commit, and use a normal fast-forward push without bypassing branch protections. Use a PR for bigger or riskier changes.
+
 ## Escalation map
 
 | From          | To   | Trigger                                                    |
