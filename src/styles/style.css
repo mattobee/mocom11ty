@@ -42,6 +42,23 @@ dl > div {
   }
 }
 
+.about-definitions {
+  container: about-definitions / inline-size;
+}
+
+.about-definitions > div {
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+/* Allow room for the longest competency pair plus the gap. */
+@container about-definitions (width >= 15em) {
+  .about-definitions > div {
+    flex-direction: row;
+    column-gap: var(--space-2xs);
+  }
+}
+
 dl > div:last-child {
   border-bottom: none;
 }
