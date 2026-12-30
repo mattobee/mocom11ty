@@ -33,6 +33,10 @@ $ [11ty] Server at http://localhost:8081/
 npm run build
 ```
 
+### Article headers
+
+For article pages, set `layout: layouts/article.njk` in front matter. To show a timestamp, add `created`, `updated`, or both as quoted `YYYY-MM-DD` dates. Omit both to hide it.
+
 ### Run Fallow locally
 
 [Fallow](https://fallow.tools/) is optional and runs locally only. After `npm ci`, run this from the root:

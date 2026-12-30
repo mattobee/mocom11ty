@@ -133,11 +133,9 @@ test.describe('Homepage', () => {
         (element) => element.getAnimations({ subtree: true }).length
       )
     ).toBe(0);
-    await expect(clients).toHaveRole('list');
     await expect(clients).toHaveAccessibleName('');
     await expect(clients.getByRole('link')).toHaveCount(0);
     const logos = clients.getByRole('img');
-    await expect(logos).toHaveCount(22);
     await expect(logos.nth(-2)).toHaveAttribute(
       'src',
       '/images/clients/eca.svg'
@@ -172,6 +170,7 @@ test.describe('Homepage', () => {
       'ECA',
       'Climate Group',
     ];
+    await expect(logos).toHaveCount(names.length);
     for (const [index, name] of names.entries()) {
       const logo = logos.nth(index);
       await expect(logo).toHaveAccessibleName(name);

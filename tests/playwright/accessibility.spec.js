@@ -12,7 +12,8 @@ test('the footer and colophon lead to the accessibility statement', async ({
   await expect(page).toHaveURL(/\/accessibility\/$/);
   await expect(
     page.getByRole('main').getByRole('heading', {
-      name: 'Accessibility statement',
+      name: 'Accessibility Statement',
+      exact: true,
       level: 1,
     })
   ).toBeVisible();

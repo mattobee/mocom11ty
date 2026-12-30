@@ -130,6 +130,10 @@ article {
   line-height: var(--leading-looser);
 }
 
+.article-layout {
+  line-height: inherit;
+}
+
 .listing {
   h2 {
     font-size: var(--step-1);
