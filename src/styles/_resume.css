@@ -17,6 +17,10 @@
   justify-content: space-between;
 }
 
+.role__description {
+  font-weight: bold;
+}
+
 .role__date {
   font-size: var(--step--1);
 }
