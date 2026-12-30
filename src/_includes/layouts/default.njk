@@ -2,20 +2,15 @@
 layout: layouts/base.njk
 ---
 
-{% set pageHeaderTag = 'header' if pageHeaderVariant == 'article' else 'div' %}<{{ pageHeaderTag }} class="page-header{% if pageHeaderVariant == 'article' %} page-header--article{% elseif compactHeader %} page-header--compact{% endif %}">
+<div class="page-header{% if compactHeader %} page-header--compact{% endif %}">
     <div class="container">
         <div class="content">
             <h1>{{ heading | default(title) }}</h1>
             {% if summary %}
                 <p class="page-header__summary">{{ summary }}</p>
-            {% endif %}{% if pageHeaderVariant == 'article' %}
-                {% set timestamp = created | articleTimestamp(updated) %}
-                {% if timestamp %}
-                    <p class="page-header__timestamp">{{ timestamp.label }} <time datetime="{{ timestamp.iso }}">{{ timestamp.text }}</time>{% if timestamp.label == 'Created' %}, never edited{% endif %}</p>
-                {% endif %}
             {% endif %}
         </div>
     </div>
-</{{ pageHeaderTag }}>
+</div>
 
 {{ content | safe }}

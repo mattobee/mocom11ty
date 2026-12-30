@@ -1,6 +1,22 @@
 ---
-layout: layouts/default.njk
-pageHeaderVariant: article
+layout: layouts/base.njk
 ---
 
-{{ content | safe }}
+<article class="article-layout">
+    <header class="page-header page-header--article">
+        <div class="container">
+            <div class="content">
+                <h1>{{ heading | default(title) }}</h1>
+                {% if summary %}
+                    <p class="page-header__summary">{{ summary }}</p>
+                {% endif %}
+                {% set timestamp = created | articleTimestamp(updated) %}
+                {% if timestamp %}
+                    <p class="page-header__timestamp">{{ timestamp.label }} <time datetime="{{ timestamp.iso }}">{{ timestamp.text }}</time>{% if timestamp.label == 'Created' %}, never edited{% endif %}</p>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {{ content | safe }}
+</article>
