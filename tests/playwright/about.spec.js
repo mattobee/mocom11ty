@@ -21,7 +21,7 @@ test('About lists the LEGO sets below Qualifications with metadata that wraps at
   const headings = await page
     .getByRole('heading', { level: 2 })
     .allTextContents();
-  const qualifications = headings.indexOf('Qualifications I earned');
+  const qualifications = headings.indexOf("Qualifications I've earned");
   expect(qualifications).toBeGreaterThanOrEqual(0);
   expect(headings[qualifications + 1]).toBe('LEGO sets I’ve built');
 
