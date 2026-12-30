@@ -55,9 +55,44 @@
 }
 
 @media screen {
+  #masthead {
+    --nav-hover-fill: color-mix(
+      in srgb,
+      var(--masthead-color-bg),
+      var(--masthead-surface-tint, black 12%)
+    );
+  }
+
+  @media (forced-colors: none) {
+    #masthead .nav a:focus-visible {
+      outline: 2px solid var(--masthead-color-fg);
+    }
+
+    #masthead .nav a:is(:focus-visible, :active):not(.active) {
+      background-color: var(--nav-hover-fill);
+      color: var(--masthead-color-fg);
+    }
+  }
+}
+
+@media screen and (hover: hover) {
+  #masthead .nav a:hover:not(.active, :active, :focus-visible) {
+    @media (forced-colors: none) {
+      background-color: var(--nav-hover-fill);
+      color: var(--masthead-color-fg);
+    }
+
+    @media (forced-colors: active) {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media screen {
   #masthead:has(+ main > .page-header) {
     --masthead-color-bg: var(--page-header-color-bg);
     --masthead-color-fg: var(--page-header-color-fg);
+    --masthead-surface-tint: var(--page-header-surface-tint, black 12%);
     --nav-active-fg: var(--masthead-color-bg);
 
     .nav a:not(:hover, :active, :focus-visible, .active) {

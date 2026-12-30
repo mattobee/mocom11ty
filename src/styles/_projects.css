@@ -131,6 +131,7 @@
   body:has(> main > .page-header + .container > .projects) {
     --page-header-color-bg: var(--color-fg);
     --page-header-color-fg: var(--color-fg-inverse);
+    --page-header-surface-tint: var(--page-header-color-fg) 10%;
     --page-header-accent-color: var(--color-fg-inverse);
   }
 

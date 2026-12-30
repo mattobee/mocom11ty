@@ -53,6 +53,75 @@ test('the home link works while the logo draws and does not replay', async ({
   await expect(page).toHaveURL('/');
 });
 
+test('masthead hover uses the page palette without an edge', async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/uses/');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const projects = nav.getByRole('link', { name: 'Projects' });
+  await projects.hover();
+  await expect(projects).toHaveCSS('background-color', /^color\(srgb 0\.648/);
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(projects).toHaveCSS('background-color', /^color\(srgb 0\.154/);
+  await expect(projects).toHaveCSS('box-shadow', 'none');
+  await expect(projects).toHaveCSS('text-decoration-line', 'none');
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/projects/');
+  const about = nav.getByRole('link', { name: 'About' });
+  await about.hover();
+  await expect(about).toHaveCSS('background-color', /^color\(srgb 0\.223/);
+  await expect(about).toHaveCSS('box-shadow', 'none');
+  await expect(about).toHaveCSS('text-decoration-line', 'none');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(about).toHaveCSS('background-color', /^color\(srgb 0\.154/);
+  await expect(about).toHaveCSS('box-shadow', 'none');
+  await expect(about).toHaveCSS('text-decoration-line', 'none');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(about).toHaveCSS('text-decoration-line', 'underline');
+});
+
+for (const colorScheme of ['light', 'dark']) {
+  test(`Projects keyboard focus matches hover without hiding the focus ring (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/projects/');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    const about = nav.getByRole('link', { name: 'About' });
+    const projects = nav.getByRole('link', { name: 'Projects' });
+    const colours = (link) =>
+      link.evaluate((element) => {
+        const { backgroundColor, color } = getComputedStyle(element);
+        return [backgroundColor, color];
+      });
+    const selected = await colours(projects);
+    await about.hover();
+    const hovered = await colours(about);
+    await page.mouse.down();
+    expect(await about.evaluate((link) => link.matches(':active'))).toBe(true);
+    expect(await colours(about)).toEqual(hovered);
+    await Promise.all([page.waitForURL('**/about/'), page.mouse.up()]);
+    await page.mouse.move(0, 0);
+    await page.goto('/projects/');
+    await page.keyboard.press('Tab'); // Skip link
+    await page.keyboard.press('Tab'); // Home
+    await page.keyboard.press('Tab');
+    await expect(about).toBeFocused();
+    expect(await colours(about)).toEqual(hovered);
+    await expect(about).toHaveCSS('outline-width', '2px');
+    await expect(about).toHaveCSS('outline-style', 'solid');
+    await page.keyboard.press('Tab');
+    await expect(projects).toBeFocused();
+    expect(await colours(projects)).toEqual(selected);
+    await expect(projects).toHaveCSS('outline-style', 'solid');
+    await page.emulateMedia({ forcedColors: 'active' });
+    await expect(projects).not.toHaveCSS('outline-style', 'none');
+  });
+}
+
 test('reduced motion shows the original unmasked artwork immediately', async ({
   page,
 }) => {
