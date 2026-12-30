@@ -103,6 +103,10 @@ td > code {
   font-size: var(--step-1);
 }
 
+.section-heading > p {
+  font-family: 'Space Grotesk Variable', sans-serif;
+}
+
 .feature {
   font-size: var(--step-7);
   font-family: 'Space Grotesk Variable', sans-serif;
