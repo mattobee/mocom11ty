@@ -3,6 +3,10 @@
   width: 6rem;
 }
 
+#masthead svg.logo {
+  display: block;
+}
+
 .logo path {
   fill: var(--masthead-color-fg);
 }
@@ -21,6 +25,22 @@
   }
   a {
     box-shadow: none;
+  }
+}
+
+@media screen {
+  #masthead:has(+ main > .page-header) {
+    --masthead-color-bg: var(--page-header-color-bg);
+    --masthead-color-fg: var(--page-header-color-fg);
+    --nav-active-fg: var(--masthead-color-bg);
+
+    .nav a:not(:hover, :active, :focus-visible, .active) {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--masthead-color-fg);
+    }
   }
 }
 

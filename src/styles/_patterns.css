@@ -210,6 +210,10 @@ h2#a11y-webring-club {
   text-wrap: balance;
 }
 
+.page-header h1 + .page-header__summary {
+  margin-block-start: var(--space-2xs);
+}
+
 .status {
   max-width: 40rem;
 }

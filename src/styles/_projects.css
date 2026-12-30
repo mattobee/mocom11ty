@@ -128,10 +128,14 @@
 }
 
 @media screen and (prefers-color-scheme: light) {
-  .page-header:has(+ .container > .projects) {
+  body:has(> main > .page-header + .container > .projects) {
     --page-header-color-bg: var(--color-fg);
     --page-header-color-fg: var(--color-fg-inverse);
     --page-header-accent-color: var(--color-fg-inverse);
+  }
+
+  #masthead:has(+ main > .page-header + .container > .projects) {
+    --nav-active-bg: var(--color-primary-bg);
   }
 }
 
