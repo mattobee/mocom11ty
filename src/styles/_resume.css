@@ -45,6 +45,10 @@
   gap: var(--space-xl);
 }
 
+#skills > div {
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 700px) {
   #skills {
     grid-template-columns: 1fr;
