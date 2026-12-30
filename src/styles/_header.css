@@ -14,13 +14,13 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   /* Only mask the original artwork while the pen strokes are moving. */
   .logo > g {
-    animation: ink-logo 900ms;
+    animation: ink-logo calc(7 * 72ms + 480ms);
   }
 
   #logo-ink path {
     stroke-dasharray: 1;
     animation: draw-letter 480ms linear backwards;
-    animation-delay: calc((sibling-index() - 1) * 60ms);
+    animation-delay: calc(var(--ink-rank) * 72ms);
   }
 }
 
