@@ -207,8 +207,14 @@ h2#a11y-webring-club {
 }
 
 .page-header--article {
+  @media (width < 768px) {
+    > .container {
+      padding-block-end: var(--space-s);
+    }
+  }
+
   h1 {
-    font-size: var(--step-4);
+    font-size: var(--step-5);
     text-transform: none;
   }
 
