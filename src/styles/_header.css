@@ -7,8 +7,34 @@
   display: block;
 }
 
-.logo path {
+.logo > g {
   fill: var(--masthead-color-fg);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Only mask the original artwork while the pen strokes are moving. */
+  .logo > g {
+    animation: ink-logo 900ms;
+  }
+
+  #logo-ink path {
+    stroke-dasharray: 1;
+    animation: draw-letter 480ms linear backwards;
+    animation-delay: calc((sibling-index() - 1) * 60ms);
+  }
+}
+
+@keyframes ink-logo {
+  from,
+  to {
+    mask: url('#logo-ink');
+  }
+}
+
+@keyframes draw-letter {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 #masthead {
