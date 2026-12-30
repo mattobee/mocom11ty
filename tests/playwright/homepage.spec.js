@@ -186,16 +186,14 @@ test.describe('Homepage', () => {
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBe(320);
 
-    const homepageMarks = await logos.evaluateAll((images) =>
-      images.map((image) => new URL(image.src).pathname)
-    );
+    const imagePaths = (images) =>
+      images.map((image) => new URL(image.src).pathname);
+    const homepageMarks = await logos.evaluateAll(imagePaths);
     expect(new Set(homepageMarks).size).toBe(homepageMarks.length);
     await page.goto('/projects/');
     const projectMarks = await page
       .locator('.project__mark')
-      .evaluateAll((images) =>
-        images.map((image) => new URL(image.src).pathname)
-      );
+      .evaluateAll(imagePaths);
     expect(homepageMarks).toEqual(expect.arrayContaining(projectMarks));
   });
 

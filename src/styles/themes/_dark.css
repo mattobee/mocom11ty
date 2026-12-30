@@ -33,6 +33,7 @@
     /* Masthead */
     --masthead-color-bg: var(--color-bg);
     --masthead-color-fg: var(--color-fg);
+    --masthead-surface-tint: var(--masthead-color-fg) 10%;
     --nav-active-bg: var(--color-primary);
     --nav-active-fg: var(--color-fg-inverse);
     --nav-hover-bg: var(--color-grey-600);
@@ -46,6 +47,7 @@
     /* Page header */
     --page-header-color-bg: var(--color-grey-900);
     --page-header-color-fg: var(--color-fg);
+    --page-header-surface-tint: var(--page-header-color-fg) 10%;
     --page-header-child-color-bg: none;
     --page-header-child-color-fg: none;
     --page-header-accent-color: var(--color-primary);

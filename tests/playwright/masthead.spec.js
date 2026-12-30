@@ -53,6 +53,41 @@ test('the home link works while the logo draws and does not replay', async ({
   await expect(page).toHaveURL('/');
 });
 
+for (const colorScheme of ['light', 'dark']) {
+  test(`Projects nav keeps its hover colours on press and keyboard focus (${colorScheme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/projects/');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    const about = nav.getByRole('link', { name: 'About' });
+    const colours = (link) =>
+      link.evaluate((element) => {
+        const { backgroundColor, color } = getComputedStyle(element);
+        return [backgroundColor, color];
+      });
+    const resting = await colours(about);
+    await about.hover();
+    const hovered = await colours(about);
+    expect(hovered[0]).not.toBe(resting[0]);
+    expect(hovered[1]).toBe(resting[1]);
+    await expect(about).toHaveCSS('outline-style', 'none');
+    await page.mouse.down();
+    expect(await about.evaluate((link) => link.matches(':active'))).toBe(true);
+    expect(await colours(about)).toEqual(hovered);
+    await Promise.all([page.waitForURL('**/about/'), page.mouse.up()]);
+    await page.mouse.move(0, 0);
+    await page.goto('/projects/');
+    await page.keyboard.press('Tab'); // Skip link
+    await page.keyboard.press('Tab'); // Home
+    await page.keyboard.press('Tab');
+    await expect(about).toBeFocused();
+    expect(await colours(about)).toEqual(hovered);
+    await expect(about).not.toHaveCSS('outline-style', 'none');
+    await expect(about).not.toHaveCSS('outline-width', '0px');
+  });
+}
+
 test('reduced motion shows the original unmasked artwork immediately', async ({
   page,
 }) => {
