@@ -87,7 +87,8 @@
     }
   }
 
-  #masthead:has(+ main > .page-header) {
+  #masthead:has(+ main > .page-header),
+  #masthead:has(+ main > .article-layout > .page-header--article) {
     --masthead-color-bg: var(--page-header-color-bg);
     --masthead-color-fg: var(--page-header-color-fg);
     --masthead-surface-tint: var(--page-header-surface-tint, black 12%);

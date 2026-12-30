@@ -29,7 +29,7 @@
   <body id="top" itemscope itemtype="http://schema.org/Person">
     {% include "../header.njk" %}
     <main id="main" tabindex="-1">
-      {{ content | safe }}
+      {% if pageHeaderVariant == 'article' %}<article class="article-layout">{% endif %}{{ content | safe }}{% if pageHeaderVariant == 'article' %}</article>{% endif %}
     </main>
     <footer>
       <div class="container">

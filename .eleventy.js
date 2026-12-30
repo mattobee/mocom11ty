@@ -3,6 +3,24 @@ import randomPhrase from './src/_includes/randomPhrase.js';
 import icons from './src/_includes/icon.js';
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss';
 
+const articleDateFormat = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+
+function parseArticleDate(value) {
+  if (
+    typeof value !== 'string' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value) ||
+    value.startsWith('0000')
+  )
+    return null;
+  const date = new Date(value);
+  return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value
+    ? date
+    : null;
+}
+
 export default function (eleventyConfig) {
   // Passthrough copy for static assets
   eleventyConfig.addPassthroughCopy('src/images');
@@ -34,6 +52,18 @@ export default function (eleventyConfig) {
 
   // Add filters
   markdownFilter(eleventyConfig);
+  eleventyConfig.addFilter('articleTimestamp', (created, updated) => {
+    const creation = parseArticleDate(created);
+    const revision = parseArticleDate(updated);
+    const showRevision = revision && (!creation || revision > creation);
+    const date = showRevision ? revision : creation;
+    if (!date) return null;
+    return {
+      label: showRevision ? 'Updated' : 'Created',
+      iso: date.toISOString().slice(0, 10),
+      text: articleDateFormat.format(date),
+    };
+  });
   eleventyConfig.addFilter('prioritiseProjects', (projects, first, last) => {
     const ranks = new Map(
       [...first, null, ...last].map((slug, index) => [slug, index])
