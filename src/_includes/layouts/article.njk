@@ -10,10 +10,7 @@ layout: layouts/base.njk
                 {% if summary %}
                     <p class="page-header__summary">{{ summary }}</p>
                 {% endif %}
-                {% set timestamp = created | articleTimestamp(updated) %}
-                {% if timestamp %}
-                    <p class="page-header__timestamp">{{ timestamp.label }} <time datetime="{{ timestamp.iso }}">{{ timestamp.text }}</time>{% if timestamp.label == 'Created' %}, never edited{% endif %}</p>
-                {% endif %}
+                {% include "page-header-timestamp.njk" %}
             </div>
         </div>
     </header>

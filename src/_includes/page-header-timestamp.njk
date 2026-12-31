@@ -1,0 +1,4 @@
+{% set timestamp = created | articleTimestamp(updated) %}
+{% if timestamp %}
+    <p class="page-header__timestamp muted">{{ timestamp.label }} <time datetime="{{ timestamp.iso }}">{{ timestamp.text }}</time>{% if timestamp.label == 'Created' %}, never edited{% endif %}</p>
+{% endif %}
