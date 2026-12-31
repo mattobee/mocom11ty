@@ -97,6 +97,29 @@ for (const colorScheme of ['light', 'dark']) {
     }
   });
 
+  test(`muted text meets contrast requirements on site surfaces in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+
+    for (const path of ['/about/', '/projects/']) {
+      await page.goto(path);
+      const header = page.locator('main .page-header .content');
+      // Check the utility on its own, not just on the timestamp component.
+      await header.evaluate((element) => {
+        const text = document.createElement('p');
+        text.className = 'muted';
+        text.textContent = 'Muted header text';
+        element.append(text);
+      });
+      const result = await new AxeBuilder({ page })
+        .include('main .muted, footer .muted')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(result.violations, `Muted text contrast on ${path}`).toEqual([]);
+    }
+  });
+
   test(`the accessibility statement passes automated checks in ${colorScheme} mode`, async ({
     page,
   }) => {
