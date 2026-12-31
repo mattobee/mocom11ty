@@ -224,6 +224,12 @@ h2#a11y-webring-club {
 }
 
 .page-header__timestamp {
+  --color-muted-fg: color-mix(
+    in srgb,
+    var(--page-header-color-fg) 80%,
+    var(--page-header-color-bg)
+  );
+
   margin-block-start: var(--space-2xs);
 }
 
