@@ -221,10 +221,10 @@ h2#a11y-webring-club {
   .content::after {
     content: none;
   }
+}
 
-  .page-header__timestamp {
-    margin-block-start: var(--space-2xs);
-  }
+.page-header__timestamp {
+  margin-block-start: var(--space-2xs);
 }
 
 .page-header__summary {

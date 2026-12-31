@@ -9,7 +9,7 @@ const scriptPath = fileURLToPath(
 
 test.use({ locale: 'en-GB', timezoneId: 'America/Los_Angeles' });
 
-test('an article shows its update relative to the local day, with an absolute fallback', async ({
+test('page and article headers show relative dates with an absolute fallback', async ({
   page,
   browser,
 }) => {
@@ -49,6 +49,15 @@ An article that was updated.
             updated: '2024-02-29',
           }
         );
+        eleventyConfig.addTemplate(
+          '__article-timestamp-regression__default.md',
+          'A page with an update date.',
+          {
+            layout: 'layouts/default.njk',
+            title: 'Default page timestamp regression',
+            updated: '2024-02-29',
+          }
+        );
       },
     }
   );
@@ -61,8 +70,9 @@ An article that was updated.
   const urls = [...pages.keys()];
   const creationUrl = urls.find((url) => url.endsWith('created/'));
   const sameDayUrl = urls.find((url) => url.endsWith('same-day/'));
-  const articleUrl = urls.find(
-    (url) => url !== creationUrl && url !== sameDayUrl
+  const defaultUrl = urls.find((url) => url.endsWith('default/'));
+  const articleUrl = urls.find((url) =>
+    url.endsWith('__article-timestamp-regression__/')
   );
   const routeArticle = (context) =>
     context.route('**/*', (route) => {
@@ -113,6 +123,16 @@ An article that was updated.
     })
   ).toBeVisible();
 
+  await page.goto(defaultUrl);
+  const pageHeader = page.getByRole('main').locator('.page-header');
+  await expect(pageHeader.locator('time')).toHaveAttribute(
+    'datetime',
+    '2024-02-29'
+  );
+  await expect(
+    pageHeader.getByText('Updated yesterday', { exact: true })
+  ).toBeVisible();
+
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   try {
     await routeArticle(noScript);
@@ -138,6 +158,12 @@ An article that was updated.
       fallbackPage.getByRole('main').getByText('Updated 29 February 2024', {
         exact: true,
       })
+    ).toBeVisible();
+    await fallbackPage.goto(defaultUrl);
+    await expect(
+      fallbackPage
+        .locator('.page-header')
+        .getByText('Updated 29 February 2024', { exact: true })
     ).toBeVisible();
   } finally {
     await noScript.close();
