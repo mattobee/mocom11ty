@@ -12,7 +12,7 @@
     --color-bg-inverse: var(--color-fg);
     --color-fg-inverse: var(--color-grey-800);
     --color-muted-bg: var(--color-grey-900);
-    --color-muted-fg: var(--color-grey-300);
+    --color-muted-fg: var(--color-grey-400);
     --color-lowlight-bg: var(--color-grey-900);
     --color-border: var(--color-grey-600);
 

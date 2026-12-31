@@ -97,6 +97,86 @@ for (const colorScheme of ['light', 'dark']) {
     }
   });
 
+  test(`muted text meets contrast requirements on site surfaces in ${colorScheme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+
+    const checkContrast = async (sample, label) => {
+      const contrast = await sample.evaluate((text) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const luminance = (colour) => {
+          // Resolve computed colour functions to sRGB channels.
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = colour;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data;
+          if (alpha !== 255)
+            throw new Error(`Expected opaque text or surface: ${colour}`);
+          return [r, g, b].reduce((sum, channel, index) => {
+            const value = channel / 255;
+            const linear =
+              value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4;
+            return sum + linear * [0.2126, 0.7152, 0.0722][index];
+          }, 0);
+        };
+
+        const foreground = luminance(getComputedStyle(text).color);
+        for (let surface = text; surface; surface = surface.parentElement) {
+          const { backgroundColor, backgroundImage } =
+            getComputedStyle(surface);
+          if (backgroundImage !== 'none')
+            throw new Error('Expected a solid surface');
+          if (backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+          const background = luminance(backgroundColor);
+          return (
+            (Math.max(foreground, background) + 0.05) /
+            (Math.min(foreground, background) + 0.05)
+          );
+        }
+        throw new Error('Expected a painted background');
+      });
+      expect(contrast, label).toBeGreaterThanOrEqual(4.5);
+    };
+
+    for (const path of ['/about/', '/projects/']) {
+      await page.goto(path);
+      const header = page.locator('main .page-header .content');
+      // Check the utility on its own, not just on the timestamp component.
+      await header.evaluate((element) => {
+        const text = document.createElement('p');
+        text.className = 'muted';
+        text.textContent = 'Muted header text';
+        element.append(text);
+      });
+      await checkContrast(
+        header.getByText('Muted header text', { exact: true }),
+        `Muted header contrast on ${path}`
+      );
+
+      if (path === '/about/') {
+        await checkContrast(
+          page.locator('main .section-heading > .muted'),
+          'Muted main content contrast'
+        );
+        await checkContrast(
+          page.locator('footer small.muted').first(),
+          'Muted footer contrast'
+        );
+      }
+
+      const result = await new AxeBuilder({ page })
+        .include('main .muted, footer .muted')
+        .withRules(['color-contrast'])
+        .analyze();
+      expect(result.violations, `Muted text contrast on ${path}`).toEqual([]);
+    }
+  });
+
   test(`the accessibility statement passes automated checks in ${colorScheme} mode`, async ({
     page,
   }) => {
