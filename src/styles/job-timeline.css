@@ -27,7 +27,6 @@ wa-timeline-item:not(:defined) .role__date {
 }
 
 wa-timeline-item .role__projects {
-  font-size: var(--step--1);
   margin-block-start: var(--space-3xs);
   padding-inline-start: 1em;
 }
