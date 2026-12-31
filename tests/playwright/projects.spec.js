@@ -1,6 +1,24 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+test.describe('Project records without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('a project record renders as a card but not a standalone page', async ({
+    page,
+  }) => {
+    await page.goto('/projects/');
+    await expect(
+      page.getByRole('heading', {
+        name: 'Ordering kidney tests and viewing the results',
+      })
+    ).toBeVisible();
+    expect((await page.request.get('/projects/kidneyintelx/')).status()).toBe(
+      404
+    );
+  });
+});
+
 test('Projects keeps its reading order as the bento grid reflows', async ({
   page,
 }) => {

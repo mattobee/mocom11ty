@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "build": "npm run lint && npm run format && npx @11ty/eleventy",
+    "build": "npm run lint && npm run format && node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npx @11ty/eleventy",
     "start": "npm run lint:warn && npx @11ty/eleventy --serve --port=8081 --quiet",
     "debug": "DEBUG=Eleventy* npm run lint:warn && npm run format && npx @11ty/eleventy",
     "debugstart": "DEBUG=Eleventy* npm run lint:warn && npm run format && npx @11ty/eleventy --serve --port=8081",
