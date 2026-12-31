@@ -136,8 +136,9 @@ jobTimeline: true
 
 <div class="container readable flow flow-xl">
     <div class="flow flow-m">
-        <h2 id="jobs-heading">Jobs I've had</h2>
-        <wa-timeline label="Jobs I've had" role="list" aria-labelledby="jobs-heading">
+        {% set jobsHeading = "Jobs I've had" -%}
+        <h2 id="jobs-heading">{{ jobsHeading }}</h2>
+        <wa-timeline label="{{ jobsHeading }}" role="list" aria-labelledby="jobs-heading">
             <wa-timeline-item role="listitem" aria-labelledby="job-staff-accessibility-designer" itemscope itemtype="https://schema.org/Role">
                 <span slot="opposite" class="role__date muted">
                     <time itemprop="startDate" datetime="2024">2024</time>–<time itemprop="endDate" datetime="">Present</time>

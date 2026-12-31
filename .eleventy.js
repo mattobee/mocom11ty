@@ -43,10 +43,11 @@ export default function (eleventyConfig) {
       'fonts/space-grotesk/files',
   });
 
-  eleventyConfig.addWatchTarget('src/_includes/job-timeline.js');
+  const jobTimelineEntry = 'src/_includes/job-timeline.js';
+  eleventyConfig.addWatchTarget(jobTimelineEntry);
   eleventyConfig.on('eleventy.after', ({ dir }) =>
     build({
-      entryPoints: ['src/_includes/job-timeline.js'],
+      entryPoints: [jobTimelineEntry],
       outfile: join(dir.output, 'scripts/job-timeline.js'),
       bundle: true,
       format: 'esm',
