@@ -2,6 +2,8 @@ import markdownFilter from './src/_includes/markdownFilter.js';
 import randomPhrase from './src/_includes/randomPhrase.js';
 import icons from './src/_includes/icon.js';
 import lightningCSS from '@11tyrocks/eleventy-plugin-lightningcss';
+import { build } from 'esbuild';
+import { join } from 'node:path';
 
 const articleDateFormat = new Intl.DateTimeFormat('en-GB', {
   dateStyle: 'long',
@@ -40,6 +42,18 @@ export default function (eleventyConfig) {
     'node_modules/@fontsource-variable/space-grotesk/files':
       'fonts/space-grotesk/files',
   });
+
+  const jobTimelineEntry = 'src/_includes/job-timeline.js';
+  eleventyConfig.addWatchTarget(jobTimelineEntry);
+  eleventyConfig.on('eleventy.after', ({ dir }) =>
+    build({
+      entryPoints: [jobTimelineEntry],
+      outfile: join(dir.output, 'scripts/job-timeline.js'),
+      bundle: true,
+      format: 'esm',
+      minify: true,
+    })
+  );
 
   // Add plugins
   eleventyConfig.addPlugin(lightningCSS, {
