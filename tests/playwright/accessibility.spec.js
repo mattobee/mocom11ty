@@ -106,12 +106,53 @@ for (const colorScheme of ['light', 'dark']) {
       await page.goto(path);
       const header = page.locator('main .page-header .content');
       // Check the utility on its own, not just on the timestamp component.
-      await header.evaluate((element) => {
+      const contrast = await header.evaluate((element) => {
         const text = document.createElement('p');
         text.className = 'muted';
         text.textContent = 'Muted header text';
         element.append(text);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const luminance = (colour) => {
+          // Resolve computed colour functions to sRGB channels.
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = colour;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data;
+          if (alpha !== 255)
+            throw new Error(`Expected opaque text or surface: ${colour}`);
+          return [r, g, b].reduce((sum, channel, index) => {
+            const value = channel / 255;
+            const linear =
+              value <= 0.04045
+                ? value / 12.92
+                : ((value + 0.055) / 1.055) ** 2.4;
+            return sum + linear * [0.2126, 0.7152, 0.0722][index];
+          }, 0);
+        };
+
+        const foreground = luminance(getComputedStyle(text).color);
+        for (let surface = text; surface; surface = surface.parentElement) {
+          const { backgroundColor, backgroundImage } =
+            getComputedStyle(surface);
+          if (backgroundImage !== 'none')
+            throw new Error('Expected a solid surface');
+          if (backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+          const background = luminance(backgroundColor);
+          return (
+            (Math.max(foreground, background) + 0.05) /
+            (Math.min(foreground, background) + 0.05)
+          );
+        }
+        throw new Error('Expected a painted background');
       });
+      expect(
+        contrast,
+        `Muted header contrast on ${path}`
+      ).toBeGreaterThanOrEqual(4.5);
+
       const result = await new AxeBuilder({ page })
         .include('main .muted, footer .muted')
         .withRules(['color-contrast'])
