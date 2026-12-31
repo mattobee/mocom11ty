@@ -102,16 +102,8 @@ for (const colorScheme of ['light', 'dark']) {
   }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 
-    for (const path of ['/about/', '/projects/']) {
-      await page.goto(path);
-      const header = page.locator('main .page-header .content');
-      // Check the utility on its own, not just on the timestamp component.
-      const contrast = await header.evaluate((element) => {
-        const text = document.createElement('p');
-        text.className = 'muted';
-        text.textContent = 'Muted header text';
-        element.append(text);
-
+    const checkContrast = async (sample, label) => {
+      const contrast = await sample.evaluate((text) => {
         const canvas = document.createElement('canvas');
         canvas.width = canvas.height = 1;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -148,10 +140,34 @@ for (const colorScheme of ['light', 'dark']) {
         }
         throw new Error('Expected a painted background');
       });
-      expect(
-        contrast,
+      expect(contrast, label).toBeGreaterThanOrEqual(4.5);
+    };
+
+    for (const path of ['/about/', '/projects/']) {
+      await page.goto(path);
+      const header = page.locator('main .page-header .content');
+      // Check the utility on its own, not just on the timestamp component.
+      await header.evaluate((element) => {
+        const text = document.createElement('p');
+        text.className = 'muted';
+        text.textContent = 'Muted header text';
+        element.append(text);
+      });
+      await checkContrast(
+        header.getByText('Muted header text', { exact: true }),
         `Muted header contrast on ${path}`
-      ).toBeGreaterThanOrEqual(4.5);
+      );
+
+      if (path === '/about/') {
+        await checkContrast(
+          page.locator('main .section-heading > .muted'),
+          'Muted main content contrast'
+        );
+        await checkContrast(
+          page.locator('footer small.muted').first(),
+          'Muted footer contrast'
+        );
+      }
 
       const result = await new AxeBuilder({ page })
         .include('main .muted, footer .muted')
