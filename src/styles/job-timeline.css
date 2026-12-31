@@ -1,34 +1,39 @@
 wa-timeline {
-  --gap: var(--space-s);
-  --marker-size: 0.65em;
-  --connector-color: var(--color-muted-fg);
-  --connector-width: 1px;
+  /* These component defaults depend on theme tokens we don't load globally. */
+  --wa-space-l: 1.5rem;
+  --wa-border-width-m: 0.125rem;
+  --wa-border-radius-circle: 50%;
+  --wa-color-neutral-fill-normal: var(--color-muted-fg);
   display: block;
   overflow-wrap: anywhere;
-}
-
-wa-timeline-item::part(marker) {
-  background-color: var(--color-fg);
-  border-radius: 50%;
 }
 
 wa-timeline-item:not(:defined) {
   display: block;
   border-block-end: 1px solid var(--color-border);
   padding-block: var(--space-2xs);
+  /* Leave room for the trailing padding on wrapped inline links. */
+  padding-inline-end: 0.1em;
+
+  .role__date {
+    display: block;
+  }
 }
 
 wa-timeline-item::part(opposite) {
   font-size: var(--step--1);
 }
 
-wa-timeline-item:not(:defined) .role__date {
-  display: block;
-}
-
 wa-timeline-item .role__projects {
   margin-block-start: var(--space-3xs);
   padding-inline-start: 1em;
+}
+
+@media (width > 40rem) {
+  wa-timeline-item::part(opposite),
+  wa-timeline-item::part(content) {
+    align-self: first baseline;
+  }
 }
 
 @media (max-width: 40rem) {
