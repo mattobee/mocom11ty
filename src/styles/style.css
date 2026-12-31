@@ -1,6 +1,3 @@
-/* @import url('../../node_modules/@shoelace-style/shoelace/dist/themes/light.css');
-@import url('../../node_modules/@shoelace-style/shoelace/dist/themes/dark.css'); */
-
 @import url('themes/_light.css');
 @import url('themes/_dark.css');
 @import url('_reset.css');
@@ -15,7 +12,6 @@
 @import url('_nav.css');
 @import url('_resume.css');
 @import url('_projects.css');
-@import url('_drawer.css');
 @import url('_utilities.css');
 
 :root {

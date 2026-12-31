@@ -43,7 +43,6 @@
     "@fontsource-variable/space-grotesk": "^6.0.1",
     "@fontsource/atkinson-hyperlegible": "^6.0.0",
     "@playwright/test": "^1.66.0",
-    "@shoelace-style/shoelace": "^2.19.1",
     "dotenv": "^18.0.10",
     "esbuild": "0.28.1",
     "eslint": "^10.17.0",

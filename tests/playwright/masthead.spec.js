@@ -2,6 +2,21 @@ import { expect, test } from '@playwright/test';
 
 test.use({ javaScriptEnabled: false });
 
+test('primary navigation works without a duplicate menu and without JavaScript', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  const uses = { name: 'Uses', exact: true };
+  await expect(
+    page.getByRole('navigation').getByRole('link', uses)
+  ).toHaveCount(1);
+  await nav.getByRole('link', uses).click();
+  await expect(page).toHaveURL('/uses/');
+});
+
 test('the home link works while the logo draws and does not replay', async ({
   page,
   browserName,

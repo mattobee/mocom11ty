@@ -46,9 +46,4 @@
   --page-header-color-bg: var(--color-primary);
   --page-header-color-fg: var(--color-fg);
   --page-header-accent-color: var(--color-fg);
-
-  /* Shoelace */
-  .sl-theme-light {
-    /* your custom styles here */
-  }
 }

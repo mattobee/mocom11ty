@@ -111,7 +111,3 @@
     row-gap: var(--space-2xs);
   }
 }
-
-.open-menu {
-  display: none;
-}
