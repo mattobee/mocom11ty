@@ -1,0 +1,86 @@
+wa-timeline {
+  --gap: var(--space-s);
+  --marker-size: 0.65em;
+  --connector-color: var(--color-muted-fg);
+  --connector-width: 1px;
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+wa-timeline-item::part(marker) {
+  background-color: var(--color-fg);
+  border-radius: 50%;
+}
+
+wa-timeline-item:not(:defined) {
+  display: block;
+  border-block-end: 1px solid var(--color-border);
+  padding-block: var(--space-2xs);
+}
+
+wa-timeline-item::part(opposite) {
+  font-size: var(--step--1);
+}
+
+wa-timeline-item:not(:defined) .role__date {
+  display: block;
+}
+
+wa-timeline-item .role__projects {
+  font-size: var(--step--1);
+  margin-block-start: var(--space-3xs);
+  padding-inline-start: 1em;
+}
+
+@media (max-width: 40rem) {
+  wa-timeline {
+    --marker-size: 0.5em;
+    --job-rail-gutter: 0.35rem;
+  }
+
+  wa-timeline-item:defined {
+    position: relative;
+  }
+
+  /* The built-in connectors end at the first row; span the full entry instead. */
+  wa-timeline-item:defined::before {
+    content: '';
+    position: absolute;
+    inset-block: 0 calc(-1 * var(--gap));
+    inset-inline-start: calc((var(--marker-size) - var(--connector-width)) / 2);
+    border-inline-start: var(--connector-width) solid var(--connector-color);
+  }
+
+  wa-timeline-item:defined:first-child::before {
+    inset-block-start: 0.5lh;
+  }
+
+  wa-timeline-item:defined:last-child::before {
+    inset-block-end: calc(100% - 0.5lh);
+  }
+
+  wa-timeline-item::part(connector) {
+    display: none;
+  }
+
+  wa-timeline-item::part(content) {
+    grid-row: 2;
+    margin-inline-start: var(--job-rail-gutter);
+    margin-block-start: 0;
+  }
+
+  wa-timeline-item::part(opposite) {
+    grid-column: content;
+    margin-inline: var(--job-rail-gutter) 0;
+    text-align: start;
+    line-height: 1.5;
+  }
+}
+
+@media (forced-colors: active) {
+  wa-timeline-item::part(marker),
+  wa-timeline-item::part(connector) {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}

@@ -2,6 +2,7 @@
 layout: layouts/default.njk
 title: About
 heading: About me
+jobTimeline: true
 ---
 
 <section class="section">
@@ -135,135 +136,117 @@ heading: About me
 
 <div class="container readable flow flow-xl">
     <div class="flow flow-m">
-        <h2>Jobs I've had</h2>
-        <ol reversed role="list" class="roles">
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Staff Accessibility Designer</span>
-                        at <a href="https://github.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">GitHub</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2024">2024</time>–<time itemprop="endDate" datetime="">Present</time>
-                    </span>
-                </div>
-                <ul class="role__projects">
+        <h2 id="jobs-heading">Jobs I've had</h2>
+        <wa-timeline label="Jobs I've had" role="list" aria-labelledby="jobs-heading">
+            <wa-timeline-item role="listitem" aria-labelledby="job-staff-accessibility-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2024">2024</time>–<time itemprop="endDate" datetime="">Present</time>
+                </span>
+                <span id="job-staff-accessibility-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">Staff Accessibility Designer</span>
+                    at <a href="https://github.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">GitHub</span></a>
+                </span>
+                <ul class="role__projects" role="list">
                     <li><a href="https://primer.style/accessibility/foundations/copilot-principles/">Copilot Accessibility Principles</a></li>
                     <li><a href="https://primer.style/product/scenario-patterns/">Primer Scenario patterns</a></li>
                     <li><a href="https://primer.style/accessibility/foundations/scenarios-framework/">Scenarios Framework</a></li>
                     <li>Design Quality Plugin for Copilot</li>
                 </ul>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Principal Designer</span>
-                        at <a href="https://nearform.com" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Nearform</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2022">2022</time>–<time itemprop="endDate" datetime="2024">2024</time>
-                    </span>
-                </div>
-                <ul class="role__projects">
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-principal-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2022">2022</time>–<time itemprop="endDate" datetime="2024">2024</time>
+                </span>
+                <span id="job-principal-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">Principal Designer</span>
+                    at <a href="https://nearform.com" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Nearform</span></a>
+                </span>
+                <ul class="role__projects" role="list">
                     <li>Consolidated mobile app for the newly merged Virgin Media O2</li>
                     <li>Mergers and acquisitions platform for McKinsey &amp; Company</li>
                     <li>Accessibility consulting for ESB</li>
                 </ul>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Senior Product Designer</span>
-                        at <a href="https://nearform.com" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Nearform</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2020">2020</time>–<time itemprop="endDate" datetime="2022">2022</time>
-                    </span>
-                </div>
-                <ul class="role__projects">
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-senior-product-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2020">2020</time>–<time itemprop="endDate" datetime="2022">2022</time>
+                </span>
+                <span id="job-senior-product-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">Senior Product Designer</span>
+                    at <a href="https://nearform.com" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Nearform</span></a>
+                </span>
+                <ul class="role__projects" role="list">
                     <li>AI bioprognostics platform for Renalytix</li>
                     <li>Multi-brand ecommerce for SIG</li>
                     <li>COVID-19 response app for New York Department of Health</li>
                     <li>COVID-19 response app for Pennsylvania Department of Health</li>
                 </ul>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Founder and UX/UI Designer</span>
-                        at <span itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Goodcircle</span></span>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2020">2020</time>–<time itemprop="endDate" datetime="2022">2022</time>
-                    </span>
-                </div>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">UI Designer</span>
-                        at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Holiday Extras</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2018">2018</time>–<time itemprop="endDate" datetime="2020">2020</time>
-                    </span>
-                </div>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Senior Software Tester</span>
-                        at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Holiday Extras</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2015">2015</time>–<time itemprop="endDate" datetime="2018">2018</time>
-                    </span>
-                </div>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Software Tester, UX/UI</span>
-                        at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Holiday Extras</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2015">2015</time>
-                    </span>
-                </div>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">Freelance UX/UI Designer</span>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2012">2012</time>–<time itemprop="endDate" datetime="2019">2019</time>
-                    </span>
-                </div>
-                <ul class="role__projects">
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-founder-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2020">2020</time>–<time itemprop="endDate" datetime="2022">2022</time>
+                </span>
+                <span id="job-founder-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">Founder and UX/UI Designer</span>
+                    at <span itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Goodcircle</span></span>
+                </span>
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-ui-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2018">2018</time>–<time itemprop="endDate" datetime="2020">2020</time>
+                </span>
+                <span id="job-ui-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">UI Designer</span>
+                    at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Holiday Extras</span></a>
+                </span>
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-senior-software-tester" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2015">2015</time>–<time itemprop="endDate" datetime="2018">2018</time>
+                </span>
+                <span id="job-senior-software-tester" class="role__description">
+                    <span class="role__title" itemprop="roleName">Senior Software Tester</span>
+                    at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Holiday Extras</span></a>
+                </span>
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-software-tester" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2015">2015</time>
+                </span>
+                <span id="job-software-tester" class="role__description">
+                    <span class="role__title" itemprop="roleName">Software Tester, UX/UI</span>
+                    at <a href="https://holidayextras.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Holiday Extras</span></a>
+                </span>
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-freelance-designer" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2012">2012</time>–<time itemprop="endDate" datetime="2019">2019</time>
+                </span>
+                <span id="job-freelance-designer" class="role__description">
+                    <span class="role__title" itemprop="roleName">Freelance UX/UI Designer</span>
+                </span>
+                <ul class="role__projects" role="list">
                     <li>CPD tracker for the Royal College of Speech and Language Therapists</li>
                     <li>Performance management platform for Purple Cubed</li>
                 </ul>
-            </li>
-            <li class="role" itemscope itemtype="https://schema.org/Role">
-                <div class="role__row">
-                    <span class="role__description">
-                        <span class="role__title" itemprop="roleName">QA/UX Manager</span>
-                        at <a href="https://redant.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
-                            <span itemprop="name">Red Ant</span></a>
-                    </span>
-                    <span class="role__date muted">
-                        <time itemprop="startDate" datetime="2006">2006</time>–<time itemprop="endDate" datetime="2015">2015</time>
-                    </span>
-                </div>
-                <ul class="role__projects">
+            </wa-timeline-item>
+            <wa-timeline-item role="listitem" aria-labelledby="job-qa-ux-manager" itemscope itemtype="https://schema.org/Role">
+                <span slot="opposite" class="role__date muted">
+                    <time itemprop="startDate" datetime="2006">2006</time>–<time itemprop="endDate" datetime="2015">2015</time>
+                </span>
+                <span id="job-qa-ux-manager" class="role__description">
+                    <span class="role__title" itemprop="roleName">QA/UX Manager</span>
+                    at <a href="https://redant.com/" itemprop="affiliation" itemscope itemtype="https://schema.org/Organization">
+                        <span itemprop="name">Red Ant</span></a>
+                </span>
+                <ul class="role__projects" role="list">
                     <li>Multi-currency app for Mastercard</li>
                     <li>Personal shopper app for Harrods</li>
                     <li>Ecommerce website for The Entertainer</li>
@@ -274,8 +257,8 @@ heading: About me
                     <li>Multi-brand ecommerce for Hornby</li>
                     <li>Competition platform for Sony World Photography Awards</li>
                 </ul>
-            </li>
-        </ol>
+            </wa-timeline-item>
+        </wa-timeline>
     </div>
     <div class="flow flow-m">
         <h2>Qualifications I've earned</h2>
