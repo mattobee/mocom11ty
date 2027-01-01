@@ -1,11 +1,69 @@
 ---
 layout: layouts/default.njk
 title: Now
-summary: A somewhat up-to-date summary of what I'm up to.
+updated: '2026-12-31'
 ---
 
-<div class="container readable">
+<div class="container flow flow-l">
+    <section class="readable flow">
+        <h2>Working on</h2>
+        <ul>
+            <li><a href="https://eventua11y.com/">Eventua11y</a></li>
+            <li><a href="https://slowdown.design/">Slow Down Design</a></li>
+            <li><a href="https://ablebase.org/">Ablebase</a></li>
+        </ul>
+    </section>
+    <section class="readable flow">
+        <h2>Learning about</h2>
+        <p>Draft: example topics.</p>
+        <ul>
+            <li>How to assess accessibility across a service, not just on individual screens</li>
+            <li>What makes AI-assisted design decisions easier to inspect</li>
+            <li>How to synthesise research without losing what the sources actually say</li>
+        </ul>
+    </section>
+    <section class="readable flow">
+        <h2>Wondering about</h2>
+        <p>Draft: example questions.</p>
+        <ul>
+            <li>What would it take to make accessibility part of everyday design decisions rather than a check at the end?</li>
+            <li>Which parts of exploratory design should stay slow, even when AI can speed them up?</li>
+            <li>How can an accessibility tool help a team decide what to fix next without reducing everything to a score?</li>
+        </ul>
+    </section>
+    <div class="now-media">
+        <section class="readable flow">
+            {% set sectionHeading = 'Listening' %}
+            {% set sectionSubtitle = 'Podcasts' %}
+            {% include 'section-heading.njk' %}
+            <ul>
+                <li><a href="https://www.bbc.co.uk/programmes/m0010x7c">Uncanny</a></li>
+                <li><a href="https://syntax.fm/">Syntax</a></li>
+                <li><a href="https://shoptalkshow.com/">ShopTalk Show</a></li>
+                <li><a href="https://therestishistory.com/">The Rest Is History</a></li>
+                <li><a href="https://therestispolitics.com/">The Rest Is Politics</a></li>
+                <li><a href="https://therestispoliticsus.com/">The Rest Is Politics US</a></li>
+                <li><a href="https://therestis.com/science">The Rest Is Science</a></li>
+                <li><a href="https://radiorentalusa.com/">Radio Rental</a></li>
+                <li><a href="https://www.noiser.com/history-podcasts/real-survival-stories">Real Survival Stories</a></li>
+                <li><a href="https://podcasts.apple.com/gb/podcast/this-much-is-true-crime/id1809279318">This Much Is True Crime</a></li>
+                <li><a href="https://www.acquired.fm/">Acquired</a></li>
+                <li><a href="https://podcasts.apple.com/gb/podcast/the-404-media-podcast/id1703615331">The 404 Media Podcast</a></li>
+                <li><a href="https://podcasts.apple.com/gb/podcast/true-criminals/id1776843975">True Criminals</a></li>
+            </ul>
+        </section>
+        <section class="readable flow">
+            {% set sectionHeading = 'Reading' %}
+            {% set sectionSubtitle = 'Books and audiobooks' %}
+            {% include 'section-heading.njk' %}
+            <p>Draft: add what I’m reading.</p>
+        </section>
+        <section class="readable flow">
+            {% set sectionHeading = 'Watching' %}
+            {% set sectionSubtitle = 'Shows and movies' %}
+            {% include 'section-heading.njk' %}
+            <p>Draft: add what I’m watching.</p>
+        </section>
+    </div>
     <p>Find more examples of Now pages at <a href="https://nownownow.com/">NowNowNow.com</a>.</p>
-
 </div>
-<!-- End container -->
